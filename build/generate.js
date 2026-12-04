@@ -33,15 +33,14 @@ const HOME_CSS = `
     .mobile b { display: block; font-size: 17px; margin-bottom: 4px; } .mobile p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
     .mobile .row { display: flex; flex-direction: column; gap: 10px; }
     .mobile .shared { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); font: 14px Inter, sans-serif; }
-    body.is-mobile .cta { display: none; } body.is-mobile .mobile { display: block; }
+    body.is-mobile .cta, body.is-mobile .final { display: none; } body.is-mobile .mobile { display: block; }
     body.is-mac .mac { display: block; }
     .frame { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line);
              box-shadow: 0 30px 80px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(180,229,154,.04); }
     .sec { padding: 72px 0; border-top: 1px solid #172020; }
     .sec h2 { font-size: 36px; line-height: 1.15; letter-spacing: -1px; margin: 0 0 40px; text-align: center; }
-    .draftrow { display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center; }
-    .draftrow h2 { text-align: left; margin: 0 0 12px; }
-    .draftrow p { margin: 0; color: var(--muted); font-size: 18px; }
+    .draftfig { margin: 0 auto; max-width: 980px; }
+    .draftfig figcaption { margin-top: 14px; text-align: center; color: var(--muted); font-size: 15px; }
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
     .step { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
     .step b { display: flex; align-items: center; gap: 10px; font-size: 18px; margin-bottom: 6px; }
@@ -64,7 +63,7 @@ const HOME_CSS = `
       .hero { grid-template-columns: 1fr; gap: 32px; padding: 12px 0 44px; }
       .headline { font-size: 38px; letter-spacing: -1.2px; }
       .cta { align-items: stretch; } .sec { padding: 48px 0; } .sec h2 { font-size: 28px; margin-bottom: 28px; }
-      .draftrow { grid-template-columns: 1fr; gap: 20px; } .headline { font-size: 40px; }
+      .headline { font-size: 40px; }
       .steps { grid-template-columns: 1fr; }
       .community { grid-template-columns: 1fr; text-align: center; justify-items: center; } .community h2 { text-align: center; }
     }`;
@@ -157,10 +156,10 @@ ${S.header(lang, '', null)}
 </div>
 
 <section class="sec" data-section="draft"><div class="wrap">
-  <div class="draftrow">
+  <figure class="draftfig">
     <img class="frame" src="/media/draft-${lang}.webp" width="1600" height="900" loading="lazy" alt="${S.esc(dict.draftAlt)}">
-    <div><h2>${dict.draftTitle}</h2><p>${dict.draftText}</p></div>
-  </div>
+    <figcaption>${dict.draftCaption}</figcaption>
+  </figure>
 </div></section>
 
 <section class="sec" id="start" data-section="steps"><div class="wrap">
@@ -183,11 +182,9 @@ ${dict.faq.map(([id, q, a], i) => `    <details data-question="${id}"${i === 0 ?
 </div></section>
 
 <section class="sec final" data-section="final"><div class="wrap">
-  <h2>${dict.headline.replace('<br>', ' ')}</h2>
+  <h2>${dict.finalTitle}</h2>
   <div class="cta" style="align-items:center">${downloadButton('bottom')}
     <a class="alt download-btn" data-platform="linux" data-place="bottom-alt" data-other="${S.esc(windowsAlt)}" href="${S.LINUX_DOWNLOAD}">${dict.linux}</a></div>
-  <div class="mobile" style="max-width:420px;margin:0 auto"><b>${dict.mobileTitle}</b><p>${dict.mobileText}</p>
-    <div class="row"><button class="btn" type="button" data-share>${dict.mobileShare}</button></div></div>
   <p class="ver">${version} · <a href="${S.RELEASES}">${u.releases}</a></p>
 </div></section>
 

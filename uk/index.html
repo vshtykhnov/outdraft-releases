@@ -31,7 +31,7 @@
   <meta name="twitter:description" content="Безкоштовний помічник для Dota 2 на Windows і Linux: піки й шанс перемоги на драфті, потім збірка предметів, скіли й нейтралки просто поверх гри. Без Overwolf і без акаунта.">
   <meta name="twitter:image" content="https://outdraft.org/media/og-image.png?v=3">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Outdraft","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11, Linux","softwareVersion":"0.10.0","dateModified":"2026-12-04","inLanguage":"uk","description":"Безкоштовний помічник для Dota 2 на Windows і Linux: піки й шанс перемоги на драфті, потім збірка предметів, скіли й нейтралки просто поверх гри. Без Overwolf і без акаунта.","downloadUrl":"https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-windows-x86_64.exe","url":"https://outdraft.org/uk/","image":"https://outdraft.org/media/og-image.png?v=3","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Outdraft","url":"https://outdraft.org"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чи можуть забанити?","acceptedAnswer":{"@type":"Answer","text":"Outdraft — не чит. Героя, предмети й час гри йому повідомляє сама Дота через функцію, яку Valve зробила для таких програм (нею ж користуються підсвічування клавіатур і програми для стримів), а піки він бачить на екрані, як і ти. Він не лізе всередину гри й нічого не робить за тебе."}},{"@type":"Question","name":"Це безкоштовно?","acceptedAnswer":{"@type":"Answer","text":"Так. Без акаунта й підписки. Пиши, що покращити, у програмі або в Discord."}},{"@type":"Question","name":"Чи потрібен Overwolf?","acceptedAnswer":{"@type":"Answer","text":"Ні. Outdraft — окрема програма: без Overwolf, лаунчерів і акаунтів."}},{"@type":"Question","name":"Чим відрізняється від Dota Plus?","acceptedAnswer":{"@type":"Answer","text":"Outdraft безкоштовний і підказує просто в грі: кого взяти проти цих ворогів, що збирати й який скіл качати."}},{"@type":"Question","name":"Як почати?","acceptedAnswer":{"@type":"Answer","text":"Встанови, запусти Доту й обери роль на панелі поверх гри. Покроково: Windows · Linux."}},{"@type":"Question","name":"Windows попереджає про інсталятор?","acceptedAnswer":{"@type":"Answer","text":"Outdraft поки не має цифрового підпису, а Windows попереджає про будь-яку нову програму, доки її не запустить достатньо людей. Натисни Докладніше → Усе одно запустити. Докладніше."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чи можуть забанити?","acceptedAnswer":{"@type":"Answer","text":"Outdraft — не чит. Героя, предмети й час гри йому повідомляє сама Дота через функцію, яку Valve зробила для таких програм (нею ж користуються підсвічування клавіатур і програми для стримів), а піки він бачить на екрані, як і ти. Він не лізе всередину гри й нічого не робить за тебе."}},{"@type":"Question","name":"Це безкоштовно?","acceptedAnswer":{"@type":"Answer","text":"Так, повністю. Чогось бракує — напиши в Discord."}},{"@type":"Question","name":"Чи потрібен Overwolf?","acceptedAnswer":{"@type":"Answer","text":"Ні, Outdraft ставиться й працює сам по собі."}},{"@type":"Question","name":"Чим відрізняється від Dota Plus?","acceptedAnswer":{"@type":"Answer","text":"Dota Plus — платна підписка від Valve. Outdraft — окрема безкоштовна програма, і її підказки враховують героїв у твоєму матчі."}},{"@type":"Question","name":"Windows попереджає про інсталятор?","acceptedAnswer":{"@type":"Answer","text":"Outdraft поки не має цифрового підпису, а Windows попереджає про будь-яку нову програму, доки її не запустить достатньо людей. Натисни Докладніше → Усе одно запустити. Докладніше."}}]}</script>
   <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face { font-family: 'Inter'; src: url('/fonts/inter-var.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
@@ -102,15 +102,14 @@
     .mobile b { display: block; font-size: 17px; margin-bottom: 4px; } .mobile p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
     .mobile .row { display: flex; flex-direction: column; gap: 10px; }
     .mobile .shared { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); font: 14px Inter, sans-serif; }
-    body.is-mobile .cta { display: none; } body.is-mobile .mobile { display: block; }
+    body.is-mobile .cta, body.is-mobile .final { display: none; } body.is-mobile .mobile { display: block; }
     body.is-mac .mac { display: block; }
     .frame { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line);
              box-shadow: 0 30px 80px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(180,229,154,.04); }
     .sec { padding: 72px 0; border-top: 1px solid #172020; }
     .sec h2 { font-size: 36px; line-height: 1.15; letter-spacing: -1px; margin: 0 0 40px; text-align: center; }
-    .draftrow { display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center; }
-    .draftrow h2 { text-align: left; margin: 0 0 12px; }
-    .draftrow p { margin: 0; color: var(--muted); font-size: 18px; }
+    .draftfig { margin: 0 auto; max-width: 980px; }
+    .draftfig figcaption { margin-top: 14px; text-align: center; color: var(--muted); font-size: 15px; }
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
     .step { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
     .step b { display: flex; align-items: center; gap: 10px; font-size: 18px; margin-bottom: 6px; }
@@ -133,7 +132,7 @@
       .hero { grid-template-columns: 1fr; gap: 32px; padding: 12px 0 44px; }
       .headline { font-size: 38px; letter-spacing: -1.2px; }
       .cta { align-items: stretch; } .sec { padding: 48px 0; } .sec h2 { font-size: 28px; margin-bottom: 28px; }
-      .draftrow { grid-template-columns: 1fr; gap: 20px; } .headline { font-size: 40px; }
+      .headline { font-size: 40px; }
       .steps { grid-template-columns: 1fr; }
       .community { grid-template-columns: 1fr; text-align: center; justify-items: center; } .community h2 { text-align: center; }
     }
@@ -159,7 +158,7 @@
 <div class="wrap">
   <div class="hero" data-section="hero">
     <div>
-      <h1>Безкоштовний помічник для Dota 2: піки, збірка і скіли</h1>
+      <h1>Безкоштовний помічник для Dota 2</h1>
       <p class="headline">Підказки для Dota 2<br><span>просто в грі</span></p>
       <p class="lead">Кого пікнути, що збирати й який скіл качати — Outdraft показує це поверх Доти.</p>
       <div class="cta">
@@ -178,10 +177,10 @@
 </div>
 
 <section class="sec" data-section="draft"><div class="wrap">
-  <div class="draftrow">
+  <figure class="draftfig">
     <img class="frame" src="/media/draft-uk.webp" width="1600" height="900" loading="lazy" alt="Outdraft на драфті Dota 2: панель ролі й найкращі герої для міду із шансом перемоги">
-    <div><h2>Підказує, кого взяти</h2><p>Поки йде вибір героїв, Outdraft показує, які герої найкраще підійдуть твоїй команді проти цих ворогів.</p></div>
-  </div>
+    <figcaption>Так це виглядає під час вибору героїв</figcaption>
+  </figure>
 </div></section>
 
 <section class="sec" id="start" data-section="steps"><div class="wrap">
@@ -194,10 +193,9 @@
   <h2>Часті питання</h2>
   <div class="faq">
     <details data-question="ban" open><summary>Чи можуть забанити?</summary><p>Outdraft — не чит. Героя, предмети й час гри йому повідомляє сама Дота через функцію, яку Valve зробила для таких програм (нею ж користуються підсвічування клавіатур і програми для стримів), а піки він бачить на екрані, як і ти. Він не лізе всередину гри й нічого не робить за тебе.</p></details>
-    <details data-question="free"><summary>Це безкоштовно?</summary><p>Так. Без акаунта й підписки. Пиши, що покращити, у програмі або в Discord.</p></details>
-    <details data-question="overwolf"><summary>Чи потрібен Overwolf?</summary><p>Ні. Outdraft — окрема програма: без Overwolf, лаунчерів і акаунтів.</p></details>
-    <details data-question="dotaplus"><summary>Чим відрізняється від Dota Plus?</summary><p>Outdraft безкоштовний і підказує просто в грі: кого взяти проти цих ворогів, що збирати й який скіл качати.</p></details>
-    <details data-question="how"><summary>Як почати?</summary><p>Встанови, запусти Доту й обери роль на панелі поверх гри. Покроково: <a href="/uk/how-to-use/windows/">Windows</a> · <a href="/uk/how-to-use/linux/">Linux</a>.</p></details>
+    <details data-question="free"><summary>Це безкоштовно?</summary><p>Так, повністю. Чогось бракує — напиши в Discord.</p></details>
+    <details data-question="overwolf"><summary>Чи потрібен Overwolf?</summary><p>Ні, Outdraft ставиться й працює сам по собі.</p></details>
+    <details data-question="dotaplus"><summary>Чим відрізняється від Dota Plus?</summary><p>Dota Plus — платна підписка від Valve. Outdraft — окрема безкоштовна програма, і її підказки враховують героїв у твоєму матчі.</p></details>
     <details data-question="windows"><summary>Windows попереджає про інсталятор?</summary><p>Outdraft поки не має цифрового підпису, а Windows попереджає про будь-яку нову програму, доки її не запустить достатньо людей. Натисни <b>Докладніше</b> → <b>Усе одно запустити</b>. <a href="/uk/how-to-use/windows/#install">Докладніше</a>.</p></details>
   </div>
 </div></section>
@@ -209,11 +207,9 @@
 </div></section>
 
 <section class="sec final" data-section="final"><div class="wrap">
-  <h2>Підказки для Dota 2 <span>просто в грі</span></h2>
+  <h2>Завантажити Outdraft</h2>
   <div class="cta" style="align-items:center"><a class="btn download-btn" data-platform="windows" data-place="bottom" data-swap="Завантажити для Linux" href="https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-windows-x86_64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.1 10.4 4v7.1H3zm0 13.8 7.4 1.1v-7H3zm8.3 1.2L21 21.5v-8.5h-9.7zm0-16.2V11H21V2.5z"/></svg><span data-label>Завантажити для Windows</span></a>
     <a class="alt download-btn" data-platform="linux" data-place="bottom-alt" data-other="або для Windows" href="https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-linux-x86_64.AppImage">або для Linux</a></div>
-  <div class="mobile" style="max-width:420px;margin:0 auto"><b>Outdraft — програма для ПК</b><p>Вона працює поруч із Dota 2 на Windows або Linux. Надішли собі посилання й відкрий його на комп’ютері.</p>
-    <div class="row"><button class="btn" type="button" data-share>Надіслати собі посилання</button></div></div>
   <p class="ver">Версія 0.10.0 · оновлено 04.12.2026 · патч 7.42 · <a href="https://github.com/vshtykhnov/outdraft-releases/releases">Що нового</a></p>
 </div></section>
 
