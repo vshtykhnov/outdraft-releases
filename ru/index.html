@@ -101,6 +101,7 @@
     .mobile { display: none; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
     .mobile b { display: block; font-size: 17px; margin-bottom: 4px; } .mobile p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
     .mobile .row { display: flex; flex-direction: column; gap: 10px; }
+    .mobile .shared { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); font: 14px Inter, sans-serif; }
     body.is-mobile .cta { display: none; } body.is-mobile .mobile { display: block; }
     body.is-mac .mac { display: block; }
     .ph { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; padding: 24px;
@@ -307,12 +308,31 @@
     const other = a.closest('.cta') && a.closest('.cta').querySelector('[data-other]');
     if (other) { other.href = "https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-windows-x86_64.exe"; other.dataset.platform = 'windows'; other.textContent = other.dataset.other; }
   });
+  // The phone's share menu; where it is missing (or the page is not https), copy the link; where that fails too, show it.
+  const copied = "Ссылка скопирована";
+  const copyOld = text => {
+    const area = document.createElement('textarea');
+    area.value = text; area.setAttribute('readonly', ''); area.style.position = 'fixed'; area.style.opacity = '0';
+    document.body.appendChild(area); area.select(); area.setSelectionRange(0, text.length);
+    let done = false;
+    try { done = document.execCommand('copy'); } catch (e) {}
+    area.remove();
+    return done;
+  };
   document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', async () => {
-    const link = location.origin + location.pathname;
-    try {
-      if (navigator.share) { await navigator.share({ title: 'Outdraft', url: link }); send('mobile_cta', { action: 'share' }); return; }
-      await navigator.clipboard.writeText(link); b.textContent = "Ссылка скопирована"; send('mobile_cta', { action: 'copy' });
-    } catch (e) {}
+    const link = 'https://outdraft.org' + location.pathname;
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Outdraft', text: "Она работает рядом с Dota 2 на Windows или Linux. Отправь себе ссылку и открой её на компьютере.", url: link }); send('mobile_cta', { action: 'share' }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    let done = false;
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(link); done = true; } } catch (e) {}
+    if (!done) done = copyOld(link);
+    const shown = b.parentElement.querySelector('.shared') || Object.assign(document.createElement('input'), { className: 'shared', readOnly: true });
+    shown.value = link;
+    b.parentElement.appendChild(shown);
+    if (done) b.textContent = copied; else { shown.focus(); shown.select(); }
+    send('mobile_cta', { action: done ? 'copy' : 'shown' });
   }));
 })();
 </script>
