@@ -324,5 +324,7 @@
   }));
 })();
 </script>
+<script>(() => { const l = new URLSearchParams(location.search).get('lang');
+  if (['ru', 'uk'].includes(l)) location.replace('/' + l + '/'); })();</script>
 </body>
 </html>

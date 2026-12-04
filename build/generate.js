@@ -212,6 +212,34 @@ ${S.header('en', '', null)}
 ${S.footer('en')}`;
 }
 
+// Pages that are gone keep their address: each sends its visitor, and search engines, to what replaced it. GitHub Pages
+// has no server redirects, so this is an instant meta refresh with the new address as canonical, which Google and Yandex
+// treat as a move. Retired with 0.10.0: the tour and the guide articles. The app's Spanish how-to links (its GUIDE_URL
+// builds /es/how-to-use/<os>/, and the site has no Spanish) go to the English guide.
+const RETIRED = ['tour', 'guides', 'why-i-keep-losing', 'can-you-win-in-draft', 'last-pick-counter-math', 'cant-kill-this-hero'];
+function redirects() {
+  const found = [];
+  for (const lang of S.LANGS) for (const slug of RETIRED) found.push([`${lang}/${slug}/index.html`, S.url(lang), lang]);
+  for (const slug of howTo.SLUGS) found.push([`es/${slug}/index.html`, S.url('en', slug), 'en']);
+  found.push(['es/index.html', S.url('en'), 'en']);
+  return found;
+}
+
+function buildRedirect(to, lang) {
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <title>Outdraft</title>
+  <link rel="canonical" href="${to}">
+  <meta http-equiv="refresh" content="0; url=${to}">
+  <script>location.replace(${JSON.stringify(to)} + location.hash);</script>
+</head>
+<body><a href="${to}">${to}</a></body>
+</html>
+`;
+}
+
 function buildSitemap() {
   const today = new Date().toISOString().split('T')[0];
   const urls = [
@@ -239,9 +267,13 @@ function main() {
   console.log(`Building outdraft.org into ${outDir}`);
   for (const lang of S.LANGS) write(outDir, `${lang}/index.html`, buildHome(lang));
   // "/" is the English page; /en/ stays for old links and names "/" as canonical.
-  write(outDir, 'index.html', buildHome('en'));
+  // Old links used /?lang=ru: the root page sends them to the language's own page.
+  write(outDir, 'index.html', buildHome('en').replace('</body>', `<script>(() => { const l = new URLSearchParams(location.search).get('lang');
+  if (['ru', 'uk'].includes(l)) location.replace('/' + l + '/'); })();</script>
+</body>`));
   for (const lang of S.LANGS) for (const slug of howTo.SLUGS) write(outDir, `${lang}/${slug}/index.html`, howTo.build(lang, slug));
   for (const lang of S.LANGS) write(outDir, `${lang}/${patch.SLUG}/index.html`, patch.build(lang));
+  for (const [rel, to, lang] of redirects()) write(outDir, rel, buildRedirect(to, lang));
   write(outDir, '404.html', build404());
   write(outDir, 'sitemap.xml', buildSitemap());
   write(outDir, 'robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${S.DOMAIN}/sitemap.xml\n`);
