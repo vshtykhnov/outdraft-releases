@@ -152,14 +152,14 @@ ${S.header(lang, '', null)}
           <a class="btn ghost" href="${S.COMMUNITY_URL}" target="_blank" rel="noopener" data-track="discord-mobile">Discord</a></div></div>
       <p class="trust">${SHIELD}<span>${dict.trust}</span></p>
     </div>
-    <img class="frame" src="/media/match-${lang}.webp" width="1600" height="900" fetchpriority="high"
+    <img class="frame" src="/media/match-${lang}.webp?v=2" width="1600" height="900" fetchpriority="high"
       alt="${S.esc(dict.matchAlt)}">
   </div>
 </div>
 
 <section class="sec" data-section="draft"><div class="wrap">
   <figure class="draftfig">
-    <img class="frame" src="/media/draft-${lang}.webp" width="1600" height="900" loading="lazy" alt="${S.esc(dict.draftAlt)}">
+    <img class="frame" src="/media/draft-${lang}.webp?v=2" width="1600" height="900" loading="lazy" alt="${S.esc(dict.draftAlt)}">
     <figcaption>${dict.draftCaption}</figcaption>
   </figure>
 </div></section>
