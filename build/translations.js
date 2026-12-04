@@ -3,8 +3,8 @@
 // Words the app itself shows (Launch Dota 2, Panels) must match client/ui/src/lib/i18n.ts in ../outdraft.
 
 const EN = {
-  metaTitle: 'Outdraft — free Dota 2 overlay: draft picks, item build and skills',
-  description: 'Free Dota 2 helper for Windows and Linux: hero picks and win chance in the draft, then the item build, skills and neutral items right over the game. No Overwolf, no account.',
+  metaTitle: 'Outdraft — free Dota 2 helper: picks, item build, skills',
+  description: 'Free Dota 2 helper for Windows and Linux: who to pick in the draft, then the item build and skills right over the game. No Overwolf.',
   h1: 'Free Dota 2 helper',
   headline: 'Dota 2 tips<br><span>right in the game</span>',
   lead: 'Who to pick, what to buy and which skill to level — Outdraft shows it on top of Dota.',
@@ -45,8 +45,8 @@ const EN = {
 };
 
 const RU = {
-  metaTitle: 'Outdraft — бесплатный помощник для Dota 2: драфт, сборка и скиллы поверх игры',
-  description: 'Бесплатный помощник для Dota 2 на Windows и Linux: пики и шанс победы на драфте, затем сборка предметов, скиллы и нейтралки прямо поверх игры. Без Overwolf и без аккаунта.',
+  metaTitle: 'Outdraft — бесплатный помощник для Dota 2: пики, сборка, скиллы',
+  description: 'Бесплатный помощник для Dota 2 на Windows и Linux: кого пикнуть на драфте, что собирать и какой скилл качать — прямо поверх игры. Без Overwolf.',
   h1: 'Бесплатный помощник для Dota 2',
   headline: 'Подсказки для Dota 2<br><span>прямо в игре</span>',
   lead: 'Кого пикнуть, что собирать и какой скилл качать — Outdraft показывает это поверх Доты.',
@@ -87,8 +87,8 @@ const RU = {
 };
 
 const UK = {
-  metaTitle: 'Outdraft — безкоштовний помічник для Dota 2: драфт, збірка і скіли поверх гри',
-  description: 'Безкоштовний помічник для Dota 2 на Windows і Linux: піки й шанс перемоги на драфті, потім збірка предметів, скіли й нейтралки просто поверх гри. Без Overwolf і без акаунта.',
+  metaTitle: 'Outdraft — безкоштовний помічник для Dota 2: піки, збірка, скіли',
+  description: 'Безкоштовний помічник для Dota 2 на Windows і Linux: кого пікнути на драфті, що збирати й який скіл качати — просто поверх гри. Без Overwolf.',
   h1: 'Безкоштовний помічник для Dota 2',
   headline: 'Підказки для Dota 2<br><span>просто в грі</span>',
   lead: 'Кого пікнути, що збирати й який скіл качати — Outdraft показує це поверх Доти.',
