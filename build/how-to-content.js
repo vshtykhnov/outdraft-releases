@@ -35,18 +35,18 @@ ${linuxRun}
 <p>You need a Wayland session and these packages: ${linuxPkgs}.</p>
 <p>Outdraft updates itself.</p>`, 'linux'],
       ['screen', 'Share the Dota monitor', `<p>When Outdraft starts, a screen-sharing window appears. Choose the <b>monitor Dota is on</b>. Usually you only do this once.</p>`, 'linux'],
-      ['connect', 'Connect to Dota 2', `<p>Outdraft finds Dota 2 and adds its Game State Integration file, so Dota can send it your hero, items and game time. If Dota was already running, restart it once.</p>
+      ['connect', 'Connect to Dota 2', `<p>Outdraft finds Dota 2 by itself and sets it up to send your hero, items and game time. If Dota was already running, restart it once.</p>
 <p>If Outdraft says <b>Dota 2 folder not found</b>, click <b>Choose Dota 2 folder</b> and pick the folder named <code>dota 2 beta</code>. Steam opens it for you: Dota 2 → <b>Manage</b> → <b>Browse local files</b>.</p>`],
       ['display', 'Dota’s display mode', `<p>Set Dota to <b>Desktop-Friendly Fullscreen</b> or <b>Windowed</b>. Windows can’t draw anything over exclusive fullscreen; if Dota is in it, Outdraft tells you.</p>
 <p>Any screen shape works: 4:3, 5:4, 16:10, 16:9, 21:9.</p>`, 'windows'],
       ['display', 'Dota’s display mode and desktop', `<p>Set Dota to <b>Fullscreen</b> or <b>Borderless window</b>.</p>
 <p>The panels are drawn over Dota on <b>KDE Plasma, Sway and Hyprland</b>. GNOME doesn’t allow apps to draw over the game yet.</p>`, 'linux'],
       ['launch', 'Launch Dota 2', `<p>Click <b>Launch Dota 2</b> in Outdraft’s window. Started this way, Dota hides Outdraft’s advice while you’re in its menu. You can also start Dota as usual: everything else works the same.</p>`],
-      ['role', 'Pick your role', `<p>Before or during the draft, pick your role on the panel at the top right over Dota. The draft column shows the best heroes for that role and how each changes your win chance, after every pick.</p>`],
+      ['role', 'Pick your role', `<p>Before or during the draft, pick your role on the panel at the top right over Dota. As heroes are picked, Outdraft shows which heroes fit your team best for that role against these enemies.</p>`],
       ['match', 'In the match', `<ul>
 <li><b>Item build:</b> start, lane, mid and late items for this draft. What you’ve bought drops off.</li>
 <li><b>Skills and neutral items:</b> the next skill and talent, and the neutral item worth taking at each tier.</li>
-<li><b>Match stats and Koma’s hints:</b> your farm against the usual pace and your win chance as the game goes.</li>
+<li><b>Match stats and Koma’s hints:</b> whether you farm faster or slower than usual, your chance to win, and short reminders.</li>
 </ul>
 <p>To move panels, click the pencil at the top right during the game. To turn a panel off, open <b>Panels</b> in Outdraft’s window.</p>`],
       ['help', 'Still not working?', `<p>Ask in our <a href="${COMMUNITY_URL}" target="_blank" rel="noopener">Discord</a>, or leave feedback in Outdraft’s settings.</p>`],
@@ -76,18 +76,18 @@ ${linuxRun}
 <p>Нужны сессия Wayland и пакеты: ${linuxPkgs}.</p>
 <p>Outdraft обновляется сам.</p>`, 'linux'],
       ['screen', 'Доступ к экрану', `<p>При запуске Outdraft появится окно доступа к экрану. Выбери <b>монитор, на котором Dota</b>. Обычно это нужно один раз.</p>`, 'linux'],
-      ['connect', 'Подключение к Dota 2', `<p>Outdraft сам находит Dota 2 и добавляет файл Game State Integration, чтобы Дота присылала ему героя, предметы и время игры. Если Дота уже была запущена, перезапусти её один раз.</p>
+      ['connect', 'Подключение к Dota 2', `<p>Outdraft сам находит Доту и настраивает её, чтобы она сообщала ему твоего героя, предметы и время игры. Если Дота уже была запущена, перезапусти её один раз.</p>
 <p>Если Outdraft пишет <b>Не нашли папку Dota 2</b>, нажми <b>Выбрать папку Dota 2</b> и выбери папку <code>dota 2 beta</code>. Steam откроет её сам: Dota 2 → <b>Управление</b> → <b>Просмотреть локальные файлы</b>.</p>`],
       ['display', 'Режим экрана в Доте', `<p>Поставь в Доте <b>Desktop-Friendly Fullscreen</b> (полноэкранный без рамки) или <b>оконный</b> режим. Поверх эксклюзивного полноэкранного режима Windows ничего рисовать не даёт; если Дота в нём, Outdraft подскажет.</p>
 <p>Подходит любой формат экрана: 4:3, 5:4, 16:10, 16:9, 21:9.</p>`, 'windows'],
       ['display', 'Режим экрана и рабочий стол', `<p>Поставь в Доте <b>полноэкранный</b> режим или <b>окно без рамки</b>.</p>
 <p>Панели рисуются поверх Доты в <b>KDE Plasma, Sway и Hyprland</b>. GNOME пока не позволяет программам рисовать поверх игры.</p>`, 'linux'],
       ['launch', 'Запусти Доту', `<p>Нажми <b>Запустить Доту</b> в окне Outdraft. Если запустить так, советы Outdraft прячутся, когда ты в меню Доты. Можно запускать Доту и как обычно: всё остальное работает так же.</p>`],
-      ['role', 'Выбери роль', `<p>До или во время драфта выбери роль на панели справа сверху поверх Доты. Колонка драфта покажет лучших героев для этой роли и как каждый меняет шанс победы — после каждого пика.</p>`],
+      ['role', 'Выбери роль', `<p>До или во время драфта выбери роль на панели справа сверху поверх Доты. Пока идёт выбор героев, справа будет список, кого лучше взять на эту роль против этих врагов.</p>`],
       ['match', 'В матче', `<ul>
 <li><b>Сборка предметов:</b> старт, линия, мид и поздняя игра под этот драфт. Купленное уходит из списка.</li>
 <li><b>Скиллы и нейтралки:</b> следующий скилл и талант и какую нейтралку брать на каждом тире.</li>
-<li><b>Статистика матча и подсказки Комы:</b> твой фарм против обычного темпа и шанс победы по ходу игры.</li>
+<li><b>Статистика матча и подсказки Комы:</b> быстрее или медленнее обычного ты фармишь, шанс на победу и короткие напоминания.</li>
 </ul>
 <p>Чтобы передвинуть панели, нажми на карандаш справа сверху во время игры. Чтобы выключить панель, открой <b>Панели</b> в окне Outdraft.</p>`],
       ['help', 'Не работает?', `<p>Спроси в нашем <a href="${COMMUNITY_URL}" target="_blank" rel="noopener">Discord</a> или оставь отзыв в настройках Outdraft.</p>`],
@@ -117,18 +117,18 @@ ${linuxRun}
 <p>Потрібні сесія Wayland і пакети: ${linuxPkgs}.</p>
 <p>Outdraft оновлюється сам.</p>`, 'linux'],
       ['screen', 'Доступ до екрана', `<p>Під час запуску Outdraft з’явиться вікно доступу до екрана. Обери <b>монітор, на якому Dota</b>. Зазвичай це потрібно один раз.</p>`, 'linux'],
-      ['connect', 'Підключення до Dota 2', `<p>Outdraft сам знаходить Dota 2 і додає файл Game State Integration, щоб Дота надсилала йому героя, предмети й час гри. Якщо Дота вже була запущена, перезапусти її один раз.</p>
+      ['connect', 'Підключення до Dota 2', `<p>Outdraft сам знаходить Доту й налаштовує її, щоб вона повідомляла йому твого героя, предмети й час гри. Якщо Дота вже була запущена, перезапусти її один раз.</p>
 <p>Якщо Outdraft пише, що не знайшов папку Dota 2, обери папку <code>dota 2 beta</code>. Steam відкриє її сам: Dota 2 → <b>Керування</b> → <b>Переглянути локальні файли</b>.</p>`],
       ['display', 'Режим екрана в Доті', `<p>Постав у Доті <b>Desktop-Friendly Fullscreen</b> (повноекранний без рамки) або <b>віконний</b> режим. Поверх ексклюзивного повноекранного режиму Windows нічого малювати не дає; якщо Дота в ньому, Outdraft підкаже.</p>
 <p>Підходить будь-який формат екрана: 4:3, 5:4, 16:10, 16:9, 21:9.</p>`, 'windows'],
       ['display', 'Режим екрана і робочий стіл', `<p>Постав у Доті <b>повноекранний</b> режим або <b>вікно без рамки</b>.</p>
 <p>Панелі малюються поверх Доти в <b>KDE Plasma, Sway і Hyprland</b>. GNOME поки не дозволяє програмам малювати поверх гри.</p>`, 'linux'],
       ['launch', 'Запусти Доту', `<p>Натисни кнопку запуску Доти у вікні Outdraft. Якщо запустити так, поради Outdraft ховаються, коли ти в меню Доти. Можна запускати Доту і як зазвичай: усе інше працює так само.</p>`],
-      ['role', 'Обери роль', `<p>До або під час драфту обери роль на панелі праворуч угорі поверх Доти. Колонка драфту покаже найкращих героїв для цієї ролі і як кожен змінює шанс перемоги — після кожного піку.</p>`],
+      ['role', 'Обери роль', `<p>До або під час драфту обери роль на панелі праворуч угорі поверх Доти. Поки йде вибір героїв, праворуч буде список, кого краще взяти на цю роль проти цих ворогів.</p>`],
       ['match', 'У матчі', `<ul>
 <li><b>Збірка предметів:</b> старт, лінія, мід і пізня гра під цей драфт. Куплене зникає зі списку.</li>
 <li><b>Скіли й нейтралки:</b> наступний скіл і талант і яку нейтралку брати на кожному тирі.</li>
-<li><b>Статистика матчу й підказки Коми:</b> твій фарм проти звичного темпу і шанс перемоги під час гри.</li>
+<li><b>Статистика матчу й підказки Коми:</b> швидше чи повільніше звичайного ти фармиш, шанс на перемогу й короткі нагадування.</li>
 </ul>
 <p>Щоб пересунути панелі, натисни олівець праворуч угорі під час гри. Щоб вимкнути панель, відкрий <b>Панелі</b> у вікні Outdraft.</p>`],
       ['help', 'Не працює?', `<p>Запитай у нашому <a href="${COMMUNITY_URL}" target="_blank" rel="noopener">Discord</a> або залиш відгук у налаштуваннях Outdraft.</p>`],
