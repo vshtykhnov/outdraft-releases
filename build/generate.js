@@ -57,6 +57,8 @@ const HOME_CSS = `
     .community p { margin: 0; color: var(--muted); }
     .community .btn { background: #5865F2; color: #fff; box-shadow: 0 6px 24px -8px rgba(88,101,242,.7); }
     .final { text-align: center; }
+    .summary { padding: 28px 0 8px; border-top: 1px solid #172020; }
+    .summary p { margin: 0 auto; max-width: 760px; color: var(--faint); font-size: 14px; text-align: center; } .summary b { color: var(--muted); }
     .final h2 { margin-bottom: 16px; }
     .final .ver { margin: 16px 0 0; color: var(--faint); font-size: 14px; }
     @media (max-width: 900px) {
@@ -186,6 +188,10 @@ ${dict.faq.map(([id, q, a], i) => `    <details data-question="${id}"${i === 0 ?
   <div class="cta" style="align-items:center">${downloadButton('bottom')}
     <a class="alt download-btn" data-platform="linux" data-place="bottom-alt" data-other="${S.esc(windowsAlt)}" href="${S.LINUX_DOWNLOAD}">${dict.linux}</a></div>
   <p class="ver">${version} · <a href="${S.RELEASES}">${u.releases}</a></p>
+</div></section>
+
+<section class="summary" data-section="summary"><div class="wrap">
+  <p><b>${dict.summaryTitle}.</b> ${dict.summary.replace('{version}', S.VERSION).replace('{patch}', S.PATCH)}</p>
 </div></section>
 
 ${S.footer(lang, HOME_SCRIPT(dict))}`;

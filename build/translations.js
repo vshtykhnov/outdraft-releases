@@ -41,6 +41,8 @@ const EN = {
   communityTitle: 'Join the players on Discord',
   communityText: 'Ask questions, report bugs and see what’s coming next.',
   communityCta: 'Open Discord',
+  summaryTitle: 'Outdraft in short',
+  summary: 'A free Dota 2 app for Windows and Linux. While heroes are picked, it suggests who to take against these enemies; in the match it shows the item build, skills and neutral items on top of the game. Not a cheat, no Overwolf, no account. Version {version}, patch {patch}.',
   versionLine: 'Version {version} · updated {date} · patch {patch}',
 };
 
@@ -83,6 +85,8 @@ const RU = {
   communityTitle: 'Заходи к игрокам в Discord',
   communityText: 'Вопросы, баги и что будет дальше.',
   communityCta: 'Открыть Discord',
+  summaryTitle: 'Outdraft коротко',
+  summary: 'Бесплатная программа для Dota 2 на Windows и Linux. На выборе героев подсказывает, кого взять против этих врагов, а в матче показывает сборку предметов, скиллы и нейтралки поверх игры. Не чит, без Overwolf и без аккаунта. Версия {version}, патч {patch}.',
   versionLine: 'Версия {version} · обновлено {date} · патч {patch}',
 };
 
@@ -125,6 +129,8 @@ const UK = {
   communityTitle: 'Заходь до гравців у Discord',
   communityText: 'Питання, баги і що буде далі.',
   communityCta: 'Відкрити Discord',
+  summaryTitle: 'Outdraft коротко',
+  summary: 'Безкоштовна програма для Dota 2 на Windows і Linux. Під час вибору героїв підказує, кого взяти проти цих ворогів, а в матчі показує збірку предметів, скіли й нейтралки поверх гри. Не чит, без Overwolf і без акаунта. Версія {version}, патч {patch}.',
   versionLine: 'Версія {version} · оновлено {date} · патч {patch}',
 };
 
