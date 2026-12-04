@@ -1,4 +1,4 @@
-const { tbl, stats, callout } = require('../articles/h');
+const { tbl, stats, callout } = require('./h');
 
 module.exports = {
   tag: 'Патч 7.42',

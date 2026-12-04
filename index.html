@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Outdraft — free Dota 2 draft helper overlay</title>
+  <meta name="theme-color" content="#0b0f0e">
+  <title>Outdraft — free Dota 2 overlay: draft picks, item build and skills</title>
   <link rel="canonical" href="https://outdraft.org/">
-  <meta name="description" content="Free Dota 2 draft helper overlay: live picks, counters and win chance after every pick, plus in-game item and skill advice once the match starts.">
+  <meta name="description" content="Free Dota 2 helper for Windows and Linux: hero picks and win chance in the draft, then the item build, skills and neutral items right over the game. No Overwolf, no account.">
   <link rel="alternate" hreflang="en" href="https://outdraft.org/">
   <link rel="alternate" hreflang="ru" href="https://outdraft.org/ru/">
   <link rel="alternate" hreflang="uk" href="https://outdraft.org/uk/">
@@ -15,168 +16,139 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Outdraft">
   <meta property="og:url" content="https://outdraft.org/">
-  <meta property="og:title" content="Outdraft — free Dota 2 draft helper overlay">
-  <meta property="og:description" content="Free Dota 2 draft helper overlay: live picks, counters and win chance after every pick, plus in-game item and skill advice once the match starts.">
-  <meta property="og:image" content="https://outdraft.org/media/og-image.png?v=2">
+  <meta property="og:title" content="Outdraft — free Dota 2 overlay: draft picks, item build and skills">
+  <meta property="og:description" content="Free Dota 2 helper for Windows and Linux: hero picks and win chance in the draft, then the item build, skills and neutral items right over the game. No Overwolf, no account.">
+  <meta property="og:image" content="https://outdraft.org/media/og-image.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:locale:alternate" content="uk_UA">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Outdraft — free Dota 2 draft helper overlay">
-  <meta name="twitter:description" content="Free Dota 2 draft helper overlay: live picks, counters and win chance after every pick, plus in-game item and skill advice once the match starts.">
-  <meta name="twitter:image" content="https://outdraft.org/media/og-image.png?v=2">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Outdraft","applicationCategory":"GameApplication","operatingSystem":"Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free Dota 2 draft helper overlay: live picks, counters and win chance after every pick, plus in-game item and skill advice once the match starts.","downloadUrl":"https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-windows-x86_64.exe","softwareVersion":"0.6.0","author":{"@type":"Organization","name":"Outdraft"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"See Outdraft in a real match","description":"Free Dota 2 draft helper overlay: live picks, counters and win chance after every pick, plus in-game item and skill advice once the match starts.","thumbnailUrl":"https://outdraft.org/media/tour/03-suggestions.png","contentUrl":"https://outdraft.org/media/tour/outdraft-tour-en.mp4","uploadDate":"2026-11-18T12:00:00+01:00","duration":"PT2M1S","inLanguage":"en"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Windows says it protected my PC?","acceptedAnswer":{"@type":"Answer","text":"That's normal, the app isn't code-signed yet. Click More info, then Run anyway."}},{"@type":"Question","name":"How do I use it?","acceptedAnswer":{"@type":"Answer","text":"Run Outdraft, then Dota 2 in borderless window. During hero selection it recognizes each pick and recalculates recommendations, win chance, lanes, and timings. When the match starts the Agent tells you what to buy next and when, answers to the enemy heroes, skills and talents, and how your farm compares; the Items, Skills and Live tabs show the whole build and your pace. No account is needed: your Steam account is read from Dota itself, only to suggest heroes from your pool and bans against it."}},{"@type":"Question","name":"Do I need Overwolf?","acceptedAnswer":{"@type":"Answer","text":"No. Outdraft is a standalone app: no Overwolf, no launcher, no account. Install it and run it next to Dota 2."}},{"@type":"Question","name":"How is it different from Dota Plus?","acceptedAnswer":{"@type":"Answer","text":"Outdraft is free and shows how every pick changes the win chance of the whole draft, who the enemy can still answer with, picks from your own pool and bans against it. In the match its Agent tells you what to buy next and when, against these exact enemies."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes, during the beta. In return we need your feedback: what breaks, what feels awkward, what to fix and what you would like to see. Leave feedback."}}]}</script>
+  <meta name="twitter:title" content="Outdraft — free Dota 2 overlay: draft picks, item build and skills">
+  <meta name="twitter:description" content="Free Dota 2 helper for Windows and Linux: hero picks and win chance in the draft, then the item build, skills and neutral items right over the game. No Overwolf, no account.">
+  <meta name="twitter:image" content="https://outdraft.org/media/og-image.png?v=3">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Outdraft","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11, Linux","softwareVersion":"0.10.0","dateModified":"2026-12-04","inLanguage":"en","description":"Free Dota 2 helper for Windows and Linux: hero picks and win chance in the draft, then the item build, skills and neutral items right over the game. No Overwolf, no account.","downloadUrl":"https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-windows-x86_64.exe","url":"https://outdraft.org/","image":"https://outdraft.org/media/og-image.png?v=3","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Outdraft","url":"https://outdraft.org"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I get banned for using it?","acceptedAnswer":{"@type":"Answer","text":"Outdraft only uses what Valve lets apps use: the official Game State Integration (the same one RGB-lighting and streaming apps use) and what you can see on your screen. It never reads or changes the game’s memory or files, and it never plays for you."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No account, no subscription. Tell us what to improve in the app or on Discord."}},{"@type":"Question","name":"Do I need Overwolf?","acceptedAnswer":{"@type":"Answer","text":"No. Outdraft is a standalone app: no Overwolf, no launcher, no account."}},{"@type":"Question","name":"How is it different from Dota Plus?","acceptedAnswer":{"@type":"Answer","text":"Outdraft is free, shows how each hero changes your whole draft’s win chance, and builds items against these exact enemies, right over the game."}},{"@type":"Question","name":"How do I start?","acceptedAnswer":{"@type":"Answer","text":"Install it, launch Dota 2 and pick your role on the panel over the game. Step by step: Windows · Linux."}},{"@type":"Question","name":"What does it collect?","acceptedAnswer":{"@type":"Answer","text":"Your Steam ID, read from Dota, goes to our server so it knows which heroes you play. With Help improve Outdraft on, it also sends anonymous usage stats and which match you played; your account is kept only as a one-way hash. Turn it off in the settings. Screenshots never leave your PC. Details."}}]}</script>
   <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    @font-face {
-      font-family: 'Inter';
-      src: url('/fonts/inter-var.woff2') format('woff2');
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: swap;
-    }
-    :root {
-      --bg: #0a0d12; --panel: #10151c; --card: #141a22; --line: #222b37;
-      --text: #e8edf4; --muted: #8b95a5; --r: #5DCAA5; --d: #E24B4A;
-    }
+    @font-face { font-family: 'Inter'; src: url('/fonts/inter-var.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+    :root { --bg: #0b0f0e; --panel: #121817; --card: #161d1c; --line: #243030; --text: #e7ece8; --muted: #a3aea7; --faint: #7d8a83;
+            --accent: #b4e59a; --on-accent: #16210f; --r: #5DCAA5; --d: #E24B4A; --warn: #e2bf82; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--text);
-           font: 16px/1.6 Inter, system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-    .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; }
-    .brand svg { width: 32px; height: 32px; }
-    .right { display: flex; align-items: center; gap: 22px; }
-    .links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
-    .links a { text-decoration: none; }
-    .links a:hover { color: var(--text); }
+    img { max-width: 100%; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; letter-spacing: -.2px; }
+    .brand svg { width: 30px; height: 30px; }
+    .right { display: flex; align-items: center; gap: 20px; }
+    .links { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+    .links a { text-decoration: none; } .links a:hover, .links a[aria-current] { color: var(--text); }
     .lang { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-    .lang a { background: none; border: 0; color: var(--muted); font: 600 13px Inter, sans-serif;
-              padding: 6px 10px; text-decoration: none; }
-    .lang a:hover { color: var(--text); }
-    .lang a[aria-current="page"] { background: #1c2430; color: var(--text); }
-    .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding: 56px 0 72px; }
-    .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
-    .tag { display: inline-block; font-size: 13px; color: var(--r); border: 1px solid #2c4a40;
-           background: #10221c; padding: 4px 10px; border-radius: 999px; }
-    h1 { font-size: 15px; line-height: 1.4; margin: 0 0 10px; font-weight: 700; color: var(--muted); }
-    .headline { font-size: 52px; line-height: 1.05; margin: 0 0 18px; letter-spacing: -1.5px; font-weight: 800; }
-    .headline .r { color: var(--r); } .headline .d { color: var(--d); }
-    .lead { color: var(--muted); font-size: 18px; margin: 0 0 28px; max-width: 30em; }
-    .cta { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-    .downloads { display: flex; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 184px; padding: 12px 18px; border-radius: 9px;
-           background: var(--r); color: #05140e; font-weight: 700; text-decoration: none; }
-    .btn:hover { filter: brightness(1.08); }
-    .btn.linux { background: transparent; border: 1px solid var(--line); color: var(--muted); font-weight: 600; }
-    .btn.linux:hover { border-color: var(--r); color: var(--text); filter: none; }
-    .sub { font-size: 13px; color: var(--muted); }
-    /* Discord in the hero: a soft glow that breathes, so it is seen without shouting. */
-    .community-note { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px 4px 9px; border-radius: 999px;
-                      font-size: 13px; font-weight: 600; line-height: 1.6; color: #c9cdfb; text-decoration: none;
-                      border: 1px solid rgba(88,101,242,.45); background: rgba(88,101,242,.10);
-                      animation: discord-glow 2.8s ease-in-out infinite; }
-    .community-note svg { width: 16px; height: 16px; color: #8c96ff; }
-    .community-note:hover { color: #fff; background: rgba(88,101,242,.22); border-color: #5865F2; animation-play-state: paused; }
-    @keyframes discord-glow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(88,101,242,0); text-shadow: none; }
-      50% { box-shadow: 0 0 18px 2px rgba(88,101,242,.45); text-shadow: 0 0 10px rgba(140,150,255,.7); }
-    }
-    @media (prefers-reduced-motion: reduce) { .community-note { animation: none; box-shadow: 0 0 12px rgba(88,101,242,.35); } }
-    .community-top { display: inline-flex; align-items: center; color: var(--muted); }
-    .community-top:hover { color: #5865F2; }
-    .shot { position: relative; border-radius: 16px; padding: 18px; background:
-            radial-gradient(120% 90% at 0% 0%, #17322a 0%, transparent 55%),
-            radial-gradient(120% 90% at 100% 100%, #3a1a1a 0%, transparent 55%), var(--panel);
-            border: 1px solid var(--line); }
-    .hero-slides { display: grid; }
-    .hero-slides picture { display: contents; }
-    .hero-slides .ov-img { grid-area: 1 / 1; opacity: 0; transition: opacity .7s ease; }
-    .hero-slides .ov-img.is-on { opacity: 1; }
-    @media (prefers-reduced-motion: reduce) { .hero-slides .ov-img { transition: none; } }
-    .ov-img { display: block; width: 100%; height: auto; border-radius: 10px;
-             -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
-    .demo-box { padding: 0; overflow: hidden; }
-    .demo-box summary { padding: 20px 22px; display: flex; align-items: center; gap: 14px; }
-    .demo-play { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #10221c; color: var(--r); font-size: 15px; }
-    .demo-kicker { display: block; color: var(--r); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .demo-title { display: block; font-size: 20px; margin-top: 1px; }
-    .demo-body { padding: 0 22px 22px; }
-    .demo-tour { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-    .demo-tour p { margin: 0; color: var(--muted); }
-    .demo-tour a { display: inline-flex; padding: 9px 13px; border: 1px solid #2c4a40; border-radius: 8px; background: #10221c;
-                   color: var(--r); font-weight: 700; text-decoration: none; }
-    .demo { display: block; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 380 / 350; border-radius: 12px; border: 1px solid var(--line); background: #000; }
-    section { padding: 64px 0; border-top: 1px solid #141b24; scroll-margin-top: 8px; }
-    h2 { font-size: 30px; margin: 0 0 24px; letter-spacing: -.5px; }
-    h2.title { font-size: 40px; font-weight: 800; letter-spacing: -1px; text-align: center; margin-bottom: 32px; }
-    h2.title .r { color: var(--r); }
-    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    @media (max-width: 980px) { .grid4 { grid-template-columns: repeat(2, 1fr); } }
-    .model-flow { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .model-factor { position: relative; padding: 22px 26px; }
-    .model-factor:first-child { padding-left: 0; }
-    .model-factor + .model-factor { border-left: 1px solid var(--line); }
-    .model-factor + .model-factor::before { content: "+"; position: absolute; left: -12px; top: 50%; transform: translateY(-50%);
-                                           width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%;
-                                           background: var(--bg); color: var(--muted); font-weight: 700; }
-    .model-factor span { color: var(--r); font-size: 12px; font-weight: 800; letter-spacing: .08em; }
-    .model-factor h3 { margin: 5px 0 4px; font-size: 17px; }
-    .model-factor p { margin: 0; color: var(--muted); font-size: 14px; }
-    .model-result { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; margin-top: 20px; max-width: 820px; }
-    .model-result span { color: var(--r); font-size: 24px; font-weight: 800; line-height: 1.2; }
-    .model-result p { margin: 0; color: var(--muted); }
-    .feature-group + .feature-group { margin-top: 40px; }
-    .feature-group > h3 { margin: 0 0 14px; font-size: 21px; }
-    .card h4 { margin: 0 0 6px; font-size: 16px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
-    .card h3 { margin: 10px 0 6px; font-size: 17px; }
-    .card p { margin: 0; color: var(--muted); font-size: 15px; }
-    .steps { counter-reset: s; }
-    .steps .card h3::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center;
-           width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; background: #1c2430; color: var(--r); font-size: 14px; }
+    .lang a { color: var(--muted); font: 600 13px Inter, sans-serif; padding: 6px 10px; text-decoration: none; }
+    .lang a:hover { color: var(--text); } .lang a[aria-current="page"] { background: #1d2726; color: var(--text); }
+    .community-top { display: inline-flex; align-items: center; color: var(--muted); } .community-top:hover { color: #8c96ff; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 24px; border-radius: 10px; border: 0;
+           background: var(--accent); color: var(--on-accent); font: 700 16px Inter, sans-serif; text-decoration: none; cursor: pointer;
+           box-shadow: 0 6px 24px -8px rgba(180,229,154,.55); transition: filter .15s, transform .15s; }
+    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn svg { width: 18px; height: 18px; }
+    .btn.ghost { background: none; box-shadow: none; color: var(--text); border: 1px solid var(--line); font-weight: 600; }
+    .btn.ghost:hover { border-color: var(--accent); color: var(--accent); filter: none; }
+    .tag { display: inline-block; font-size: 13px; color: var(--accent); border: 1px solid #34452c; background: #141d12; padding: 4px 11px; border-radius: 999px; }
+    .crumbs { font-size: 13px; color: var(--muted); margin: 8px 0 24px; } .crumbs a { text-decoration: none; } .crumbs a:hover { color: var(--text); }
+    .crumbs span { margin: 0 8px; opacity: .5; }
+    .ahead { padding: 20px 0 40px; border-bottom: 1px solid #172020; background: radial-gradient(60% 120% at 0% 0%, #142318 0%, transparent 60%); }
+    .ahead h1 { font-size: 44px; line-height: 1.08; margin: 16px 0 16px; letter-spacing: -1.3px; font-weight: 800; max-width: 18em; }
+    .ahead h1 .r { color: var(--accent); }
+    .ahead .lead { color: #c9d2cc; font-size: 19px; margin: 0 0 20px; max-width: 40em; }
+    .meta { font-size: 13px; color: var(--muted); display: flex; gap: 18px; flex-wrap: wrap; }
+    section.blk { padding: 44px 0; border-top: 1px solid #172020; }
+    section.blk h2 { font-size: 26px; margin: 0 0 20px; letter-spacing: -.5px; }
     details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; }
-    summary { cursor: pointer; font-weight: 700; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; float: right; color: var(--muted); }
-    details[open] summary::after { content: "–"; }
-    .demo-box summary::after { margin-left: auto; }
-    details p { color: var(--muted); margin: 10px 0 0; }
-    .ss { margin-top: 12px; border: 1px solid #2a4f7a; background: #0e2240; border-radius: 8px; padding: 14px; font-size: 13px; color: #c8dcf5; }
-    .ss b { display: block; font-size: 15px; margin-bottom: 4px; color: #fff; }
-    .privacy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-    .privacy li { color: var(--muted); padding-left: 22px; position: relative; }
-    .privacy li::before { content: "✓"; position: absolute; left: 0; color: var(--r); font-weight: 700; }
-    footer { padding: 32px 0 48px; border-top: 1px solid #141b24; color: var(--muted); font-size: 14px;
-             display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    summary { cursor: pointer; font-weight: 700; list-style: none; } summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; float: right; color: var(--muted); font-weight: 400; font-size: 20px; line-height: 1.2; } details[open] summary::after { content: "–"; }
+    details p { color: var(--muted); margin: 10px 0 0; } details a { color: var(--accent); }
+    .offer { display: none; align-items: center; justify-content: center; gap: 12px; padding: 8px 16px; font-size: 14px; background: #141d12;
+             border-bottom: 1px solid #34452c; color: var(--text); }
+    .offer.is-on { display: flex; } .offer a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .offer button { background: none; border: 0; color: var(--muted); font-size: 18px; cursor: pointer; padding: 0 4px; }
+    footer { padding: 32px 0 48px; border-top: 1px solid #172020; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between;
+             flex-wrap: wrap; gap: 12px; }
     footer .links { display: flex; flex-wrap: wrap; row-gap: 8px; }
     @media (max-width: 820px) {
-      .wrap { padding: 0 16px; }
-      .hero { grid-template-columns: 1fr; gap: 32px; padding: 16px 0 48px; }
-      .headline { font-size: 34px; letter-spacing: -1px; }
-      .lead { font-size: 16px; margin-bottom: 22px; }
-      .cta { align-items: stretch; text-align: center; }
-      .downloads { flex-direction: column; }
-      .shot { padding: 12px; }
-      .model-flow { grid-template-columns: 1fr; }
-      .model-factor, .model-factor:first-child { padding: 16px 0; }
-      .model-factor + .model-factor { border-left: 0; border-top: 1px solid var(--line); }
-      .model-factor + .model-factor::before { display: none; }
-      section { padding: 44px 0; }
-      h2 { font-size: 24px; margin-bottom: 20px; }
-      h2.title { font-size: 28px; margin-bottom: 22px; }
-      .grid3, .grid4 { grid-template-columns: 1fr; gap: 10px; }
-      .card { padding: 16px; }
-      .top .links { display: none; }
-      footer { flex-direction: column; }
+      .wrap { padding: 0 16px; } .ahead h1 { font-size: 31px; letter-spacing: -.8px; } .ahead .lead { font-size: 17px; }
+      .top .links { display: none; } footer { flex-direction: column; } .btn { width: 100%; }
+      section.blk { padding: 34px 0; }
+    }
+    .hero { display: grid; grid-template-columns: .95fr 1.05fr; gap: 48px; align-items: center; padding: 40px 0 64px; }
+    .hero .tag { margin-bottom: 18px; }
+    .hero h1 { font-size: 15px; line-height: 1.4; margin: 0 0 12px; font-weight: 600; color: var(--muted); }
+    .headline { font-size: 54px; line-height: 1.04; margin: 0 0 20px; letter-spacing: -1.8px; font-weight: 800; }
+    .headline span { color: var(--accent); }
+    .hero .lead { color: #c9d2cc; font-size: 18px; margin: 0 0 28px; max-width: 30em; }
+    .cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .cta .btn { font-size: 17px; padding: 16px 28px; }
+    .alt { font-size: 14px; color: var(--muted); } .alt a { color: var(--text); }
+    .facts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+    .facts li::before { content: "✓"; color: var(--accent); font-weight: 800; margin-right: 6px; }
+    .trust { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
+             background: var(--panel); font-size: 14px; color: var(--muted); max-width: 32em; }
+    .trust svg { flex: none; width: 20px; height: 20px; color: var(--r); margin-top: 1px; }
+    .trust a { display: block; margin-top: 4px; color: var(--text); font-size: 13px; }
+    .mac { display: none; font-size: 14px; color: var(--warn); }
+    .mobile { display: none; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    .mobile b { display: block; font-size: 17px; margin-bottom: 4px; } .mobile p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+    .mobile .row { display: flex; flex-direction: column; gap: 10px; }
+    body.is-mobile .cta { display: none; } body.is-mobile .mobile { display: block; }
+    body.is-mac .mac { display: block; }
+    .ph { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; padding: 24px;
+          border: 1px dashed #3a4a48; text-align: center;
+          background: radial-gradient(90% 90% at 15% 10%, rgba(93,202,165,.16), transparent 60%),
+                      radial-gradient(80% 90% at 90% 100%, rgba(226,75,74,.13), transparent 60%),
+                      repeating-linear-gradient(135deg, #121817 0 18px, #141b1a 18px 36px); }
+    .ph-hero { aspect-ratio: 16 / 10; box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+    .ph-label { max-width: 26em; font-size: 14px; color: var(--muted); }
+    .ph-play { position: absolute; top: 18px; left: 18px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+               background: rgba(180,229,154,.15); color: var(--accent); } .ph-play svg { width: 20px; height: 20px; }
+    .sec { padding: 72px 0; border-top: 1px solid #172020; }
+    .sec h2 { font-size: 36px; line-height: 1.15; letter-spacing: -1px; margin: 0 0 40px; text-align: center; }
+    .shots { display: grid; gap: 56px; }
+    .shot { display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: center; }
+    .shot:nth-child(even) { grid-template-columns: .75fr 1.25fr; } .shot:nth-child(even) .ph { order: 2; }
+    .shot h3 { font-size: 24px; letter-spacing: -.4px; margin: 0 0 10px; }
+    .shot p { margin: 0; color: var(--muted); font-size: 17px; }
+    .shot .n { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .08em; color: var(--accent); margin-bottom: 8px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+    .step { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    .step b { display: flex; align-items: center; gap: 10px; font-size: 18px; margin-bottom: 6px; }
+    .step b::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+                      background: #1d2a1a; color: var(--accent); font-size: 14px; }
+    .step span { color: var(--muted); }
+    .guide { text-align: center; margin: 22px 0 0; color: var(--muted); font-size: 15px; } .guide a { color: var(--text); }
+    .faq { max-width: 760px; margin: 0 auto; }
+    .community { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; padding: 28px; border-radius: 18px;
+                 border: 1px solid rgba(88,101,242,.35); background: radial-gradient(120% 140% at 0% 0%, rgba(88,101,242,.18), transparent 60%), var(--panel); }
+    .community .koma { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: #0e1312; color: var(--text); }
+    .community .koma svg { width: 38px; height: 38px; }
+    .community h2 { font-size: 24px; margin: 0 0 4px; text-align: left; letter-spacing: -.4px; }
+    .community p { margin: 0; color: var(--muted); }
+    .community .btn { background: #5865F2; color: #fff; box-shadow: 0 6px 24px -8px rgba(88,101,242,.7); }
+    .final { text-align: center; }
+    .final h2 { margin-bottom: 16px; }
+    .final .ver { margin: 16px 0 0; color: var(--faint); font-size: 14px; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding: 12px 0 44px; }
+      .headline { font-size: 38px; letter-spacing: -1.2px; }
+      .cta { align-items: stretch; } .sec { padding: 48px 0; } .sec h2 { font-size: 28px; margin-bottom: 28px; }
+      .shot, .shot:nth-child(even) { grid-template-columns: 1fr; gap: 16px; } .shot:nth-child(even) .ph { order: 0; }
+      .steps { grid-template-columns: 1fr; }
+      .community { grid-template-columns: 1fr; text-align: center; justify-items: center; } .community h2 { text-align: center; }
     }
   </style>
   <script>
@@ -185,166 +157,172 @@
   </script>
 </head>
 <body>
+<div class="offer" data-page-lang="en"><span data-offer-text></span><a href="/ru/" data-offer="ru" hidden>Открыть →</a><a href="/uk/" data-offer="uk" hidden>Відкрити →</a><button type="button" aria-label="Close">×</button></div>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#141414"/><g fill="none" stroke-width="7"><circle cx="32" cy="32" r="17" stroke="#5DCAA5" stroke-dasharray="48 59" transform="rotate(-90 32 32)"/><circle cx="32" cy="32" r="17" stroke="#E24B4A" stroke-dasharray="48 59" transform="rotate(90 32 32)"/></g></svg>Outdraft</a>
+    <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#141a19"/><g fill="none" stroke-width="7"><circle cx="32" cy="32" r="17" stroke="#5DCAA5" stroke-dasharray="48 59" transform="rotate(-90 32 32)"/><circle cx="32" cy="32" r="17" stroke="#E24B4A" stroke-dasharray="48 59" transform="rotate(90 32 32)"/></g></svg>Outdraft</a>
     <div class="right">
-      <nav class="links"><a href="/en/how-to-use/windows/">How to use</a><a href="/en/tour/">Tour</a><a href="/en/guides/">Guides</a><a href="#features">Features</a><a href="#start">How it works</a><a href="#faq">FAQ</a></nav>
-      <a class="community-top" href="https://discord.gg/bRPSQ8bjX6" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
-      <nav class="lang" role="group" aria-label="Language"><a href="/" aria-current="page">EN</a><a href="/ru/">RU</a><a href="/uk/">UA</a></nav>
+      <nav class="links"><a href="/en/how-to-use/windows/">How to use</a><a href="/en/patch-7-42/">Patch 7.42</a><a href="/#faq">FAQ</a></nav>
+      <a class="community-top" href="https://discord.gg/bRPSQ8bjX6" target="_blank" rel="noopener" aria-label="Discord" title="Discord" data-track="discord-header"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+      <nav class="lang" role="group" aria-label="Language"><a href="/" hreflang="en" aria-current="page">EN</a><a href="/ru/" hreflang="ru">RU</a><a href="/uk/" hreflang="uk">UA</a></nav>
     </div>
   </header>
+</div>
 
-  <div class="hero">
+<div class="wrap">
+  <div class="hero" data-section="hero">
     <div>
-      <div class="tags"><span class="tag">Free beta · Windows & Linux</span><a class="community-note" href="https://discord.gg/bRPSQ8bjX6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>Join our Discord</span></a></div>
-      <h1>A Dota 2 draft helper overlay that updates after every pick</h1>
-      <p class="headline">Win the draft <span class="r">before</span> the game <span class="d">starts</span></p>
-      <p class="lead">Outdraft recalculates its recommendations after every pick, and its Agent tells you what to buy and when once the match starts.</p>
+      <span class="tag">Free, no account · Windows &amp; Linux · v0.10.0</span>
+      <h1>Free Dota 2 overlay for the draft and the match</h1>
+      <p class="headline">Win the draft.<br><span>Then play it right.</span></p>
+      <p class="lead">Outdraft suggests heroes for your role as the picks come in, then shows the item build, skills and neutral items right over Dota.</p>
       <div class="cta">
-        <div class="downloads">
-          <a class="btn download-btn" data-platform="windows" href="https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-windows-x86_64.exe">⬇ Download for Windows</a>
-          <a class="btn download-btn linux" data-platform="linux" href="https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-linux-x86_64.AppImage">⬇ Download for Linux</a>
-        </div>
+        <a class="btn download-btn" data-platform="windows" data-place="hero" data-swap="Download for Linux" href="https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-windows-x86_64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.1 10.4 4v7.1H3zm0 13.8 7.4 1.1v-7H3zm8.3 1.2L21 21.5v-8.5h-9.7zm0-16.2V11H21V2.5z"/></svg><span data-label>Download for Windows</span></a>
+        <a class="alt download-btn" data-platform="linux" data-place="hero-alt" data-other="or for Windows" href="https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-linux-x86_64.AppImage">or for Linux (AppImage)</a>
+        <p class="mac">Outdraft runs on Windows and Linux. There is no Mac version yet.</p>
+        <ul class="facts"><li>No Overwolf</li><li>Updates itself</li></ul>
       </div>
+      <div class="mobile"><b>Outdraft is a PC app</b><p>It runs next to Dota 2 on Windows or Linux. Send yourself the link and open it on your PC.</p>
+        <div class="row"><button class="btn" type="button" data-share>Send me the link</button>
+          <a class="btn ghost" href="https://discord.gg/bRPSQ8bjX6" target="_blank" rel="noopener" data-track="discord-mobile">Discord</a></div></div>
+      <div class="trust"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.7 7.5 9 4.3-1.3 7.5-4.6 7.5-9V6z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/></svg><span>Uses Valve’s official Game State Integration and what’s on your screen. Never touches the game’s memory or files.<a href="/en/how-to-use/windows/#install">Windows warns about the installer? Here’s why →</a></span></div>
     </div>
-    <div class="shot" aria-hidden="true">
-      <div class="hero-slides">
-        <picture><source srcset="/media/hero-agent.webp?v=6" type="image/webp"><img class="ov-img is-on" src="/media/hero-agent.png?v=6" alt="Outdraft Agent tips during a Dota 2 match" width="380" height="350" loading="eager"></picture>
-        <picture><source srcset="/media/hero-picks.webp?v=6" type="image/webp"><img class="ov-img" src="/media/hero-picks.png?v=6" alt="Outdraft hero suggestions during a Dota 2 draft" width="380" height="350" loading="lazy"></picture>
-        <picture><source srcset="/media/hero-build.webp?v=6" type="image/webp"><img class="ov-img" src="/media/hero-build.png?v=6" alt="Outdraft item build for the match" width="380" height="350" loading="lazy"></picture>
-        <picture><source srcset="/media/hero-live.webp?v=6" type="image/webp"><img class="ov-img" src="/media/hero-live.png?v=6" alt="Outdraft farm pace against the average during the match" width="380" height="350" loading="lazy"></picture>
+    <div class="ph ph-hero" role="img" aria-label="Video, 10–20 s, no sound: a pick in the draft, then the panels appearing over Dota in the match">
+        <span class="ph-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="ph-label">Video, 10–20 s, no sound: a pick in the draft, then the panels appearing over Dota in the match</span>
       </div>
-    </div>
   </div>
 </div>
 
-<section id="playable"><div class="wrap">
-  <h2 class="title">Why <span class="r">Outdraft</span></h2>
-  <div class="grid4">
-    <div class="card"><h3>Let your play decide the match</h3><p>Heroes for this draft, so the game decides the match, not the picks.</p></div>
-    <div class="card"><h3>No need to follow the meta</h3><p>See who is strong in the current meta and who counters whom.</p></div>
-    <div class="card"><h3>A build for this match</h3><p>Items, talents and neutral items for your hero against these enemies.</p></div>
-    <div class="card"><h3>Know what to do</h3><p>Why a hero fits the draft, and what to take next in the game.</p></div>
-  </div>
-</div></section>
-
-<section id="features"><div class="wrap">
-  <h2 class="title">What <span class="r">Outdraft</span> does</h2>
-  <div class="feature-group">
-    <h3>In the draft</h3>
-    <div class="grid3">
-      <div class="card"><h4>Picks for every role</h4><p>The best hero for every open role and how much it adds to your chance.</p></div>
-      <div class="card"><h4>The enemy’s best reply</h4><p>Who the enemy can still take, so a last pick is no surprise.</p></div>
-      <div class="card"><h4>Your pool and personal bans</h4><p>Suggestions from your own heroes, and bans against your pool.</p></div>
-      <div class="card"><h4>Win chance and impact</h4><p>Your win chance and what each hero, matchup and synergy adds.</p></div>
-      <div class="card"><h4>Roles and lanes</h4><p>Who plays which role, and which lane is strong, even or hard.</p></div>
-      <div class="card"><h4>Early game or late</h4><p>How your chance shifts with game length, and who scales better.</p></div>
+<section class="sec" data-section="shots"><div class="wrap">
+  <h2>From the pick to the last item</h2>
+  <div class="shots">
+    <div class="shot" id="draft">
+      <div class="ph" role="img" aria-label="Frame: hero selection with Outdraft’s draft column — suggestions for your role and win chance">
+        <span class="ph-label">Frame: hero selection with Outdraft’s draft column — suggestions for your role and win chance</span>
+      </div>
+      <div><span class="n">01</span><h3>Picks for your role</h3><p>The best heroes for your seat and how each changes your win chance, after every pick.</p></div>
     </div>
-  </div>
-  <div class="feature-group">
-    <h3>Agent Koma</h3>
-    <p class="sub">A short chat beside the game, and a voice in English or Russian: one tip at a time, when it matters.</p>
-    <div class="grid3">
-      <div class="card"><h4>Your pick, from your pool</h4><p>Heroes for your role from the ones you play.</p></div>
-      <div class="card"><h4>The draft in three lines</h4><p>Your chance, strengths and weaknesses, and your lane.</p></div>
-      <div class="card"><h4>What to buy next</h4><p>The next item after each purchase, from what you actually hold.</p></div>
-      <div class="card"><h4>Answers to these enemies</h4><p>Items against the enemy heroes.</p></div>
-      <div class="card"><h4>Skills, talents and farm</h4><p>Which skill and talent to take, and how your farm is going.</p></div>
-      <div class="card"><h4>When the game turns</h4><p>When to hold on and when to close the game out.</p></div>
+    <div class="shot" id="build">
+      <div class="ph" role="img" aria-label="Frame: in the match, the item build panel over Dota, with a counter item marked">
+        <span class="ph-label">Frame: in the match, the item build panel over Dota, with a counter item marked</span>
+      </div>
+      <div><span class="n">02</span><h3>The build over the game</h3><p>Start, lane, mid and late items for this draft. What you’ve bought drops off; items against these enemies come up.</p></div>
     </div>
-  </div>
-  <div class="feature-group">
-    <h3>In the match</h3>
-    <div class="grid3">
-      <div class="card"><h4>Items that win</h4><p>Learned from tens of thousands of strong players' games, minute by minute: start, lane, mid and late game for this draft.</p></div>
-      <div class="card"><h4>Skills and talents</h4><p>Skill order, the best talents and what to level next.</p></div>
-      <div class="card"><h4>Live pace and win chance</h4><p>Your farm against the average for this role, and your chance as the game goes.</p></div>
-      <div class="card"><h4>Items against this enemy</h4><p>Items and talents players take because of an enemy in your draft.</p></div>
-      <div class="card"><h4>Neutral items</h4><p>Tier by tier, with the enhancement most players pick.</p></div>
-      <div class="card"><h4>Tips out loud</h4><p>Koma says which skill to level and what to buy next, so you keep your eyes on the game.</p></div>
+    <div class="shot" id="skills">
+      <div class="ph" role="img" aria-label="Frame: the skill strip at the bottom and the neutral items panel">
+        <span class="ph-label">Frame: the skill strip at the bottom and the neutral items panel</span>
+      </div>
+      <div><span class="n">03</span><h3>Skills and neutral items</h3><p>The next skill and talent as you level, and the neutral item worth taking at each tier.</p></div>
+    </div>
+    <div class="shot" id="koma">
+      <div class="ph" role="img" aria-label="Frame: match stats panel and one of Koma’s hints">
+        <span class="ph-label">Frame: match stats panel and one of Koma’s hints</span>
+      </div>
+      <div><span class="n">04</span><h3>Koma keeps you on track</h3><p>Your farm against the usual pace for your role, your win chance as the game goes, and a short hint when it matters.</p></div>
     </div>
   </div>
 </div></section>
 
-<section id="model"><div class="wrap">
-  <h2>A new answer after every pick</h2>
-  <p class="lead">Outdraft turns recent match data into a live model of the current draft.</p>
-  <div class="model-flow">
-    <div class="model-factor"><span>01</span><h3>Hero strength</h3><p>How the hero performs in the current meta and on this role.</p></div>
-    <div class="model-factor"><span>02</span><h3>Matchups</h3><p>How every candidate plays into each enemy already picked.</p></div>
-    <div class="model-factor"><span>03</span><h3>Synergy</h3><p>How every candidate works with each ally already picked.</p></div>
+<section class="sec" id="start" data-section="steps"><div class="wrap">
+  <h2>Ready in a minute</h2>
+  <div class="steps"><div class="step"><b>Install</b><span>Run the installer. No admin rights needed.</span></div><div class="step"><b>Launch Dota 2</b><span>From Outdraft’s window, or as usual.</span></div><div class="step"><b>Pick your role</b><span>Advice appears over Dota.</span></div></div>
+  <p class="guide">Step-by-step setup: <a href="/en/how-to-use/windows/">Windows</a> · <a href="/en/how-to-use/linux/">Linux</a></p>
+</div></section>
+
+<section class="sec" id="faq" data-section="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <div class="faq">
+    <details data-question="ban" open><summary>Can I get banned for using it?</summary><p>Outdraft only uses what Valve lets apps use: the official Game State Integration (the same one RGB-lighting and streaming apps use) and what you can see on your screen. It never reads or changes the game’s memory or files, and it never plays for you.</p></details>
+    <details data-question="free"><summary>Is it free?</summary><p>Yes. No account, no subscription. Tell us what to improve in the app or on Discord.</p></details>
+    <details data-question="overwolf"><summary>Do I need Overwolf?</summary><p>No. Outdraft is a standalone app: no Overwolf, no launcher, no account.</p></details>
+    <details data-question="dotaplus"><summary>How is it different from Dota Plus?</summary><p>Outdraft is free, shows how each hero changes your whole draft’s win chance, and builds items against these exact enemies, right over the game.</p></details>
+    <details data-question="how"><summary>How do I start?</summary><p>Install it, launch Dota 2 and pick your role on the panel over the game. Step by step: <a href="/en/how-to-use/windows/">Windows</a> · <a href="/en/how-to-use/linux/">Linux</a>.</p></details>
+    <details data-question="privacy"><summary>What does it collect?</summary><p>Your Steam ID, read from Dota, goes to our server so it knows which heroes you play. With <b>Help improve Outdraft</b> on, it also sends anonymous usage stats and which match you played; your account is kept only as a one-way hash. Turn it off in the settings. Screenshots never leave your PC. <a href="https://github.com/vshtykhnov/outdraft-releases#what-outdraft-sends">Details</a>.</p></details>
   </div>
-  <div class="model-result"><span>=</span><p>Together, these become changes in win chance. Picks, enemy threats, lane outlook, and draft impact are recalculated whenever a hero appears.</p></div>
 </div></section>
 
-<section id="demo"><div class="wrap">
-  <details class="demo-box"><summary><span class="demo-play">▶</span><span><span class="demo-kicker">Watch in action</span><span class="demo-title">See Outdraft in a real match</span></span></summary>
-    <div class="demo-body"><video class="demo" src="/media/tour/outdraft-tour-en.mp4?v=027e5058" poster="/media/tour/03-suggestions.webp" controls playsinline preload="none"></video>
-      <div class="demo-tour"><p>Every screen and the full walkthrough — on one page.</p><a href="/en/tour/">Explore the full tour →</a></div></div></details>
+<section class="sec" data-section="community"><div class="wrap">
+  <div class="community"><span class="koma"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 3.5 4 9 8M20 11l.5-7L15 8"/><circle cx="9" cy="14.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="14.5" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+    <div><h2>Join the players on Discord</h2><p>Ask questions, report bugs and see what’s coming next.</p></div>
+    <a class="btn" href="https://discord.gg/bRPSQ8bjX6" target="_blank" rel="noopener" data-track="discord-home"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Open Discord</a></div>
 </div></section>
 
-<section id="start"><div class="wrap">
-  <h2>Start in a minute</h2>
-  <div class="grid3 steps">
-    <div class="card"><h3>Download</h3><p>Run the downloaded installer. It installs in a few seconds, no admin rights needed.</p></div>
-    <div class="card"><h3>Run it</h3><p>Dota in borderless window.</p></div>
-    <div class="card"><h3>Find a match</h3><p>Suggestions appear at hero selection.</p></div>
-  </div>
-  <p class="sub" style="margin-top:18px">Step-by-step setup: <a href="/en/how-to-use/windows/">Windows</a> · <a href="/en/how-to-use/linux/">Linux</a></p>
-</div></section>
-
-<section id="faq"><div class="wrap">
-  <h2>FAQ</h2>
-  <details open><summary>Windows says it protected my PC?</summary>
-    <p>That's normal, the app isn't code-signed yet. Click <b>More info</b>, then <b>Run anyway</b>.</p>
-    <div class="ss"><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting… <u>More info</u></div>
-  </details>
-  <details><summary>Can I get banned for using it?</summary>
-    <p>No. Outdraft never reads or changes the game's memory or files. It only looks at the picks on screen and analyzes them, and gets your hero and items through Valve's official Game State Integration. It works the same way as Dota Plus hero suggestions, Overwolf overlays and the GSI lighting in SteelSeries and Logitech apps.</p></details>
-  <details><summary>How do I use it?</summary>
-    <p>Run Outdraft, then Dota 2 in borderless window. During hero selection it recognizes each pick and recalculates recommendations, win chance, lanes, and timings. When the match starts the Agent tells you what to buy next and when, answers to the enemy heroes, skills and talents, and how your farm compares; the Items, Skills and Live tabs show the whole build and your pace. No account is needed: your Steam account is read from Dota itself, only to suggest heroes from your pool and bans against it.</p></details>
-  <details><summary>Do I need Overwolf?</summary>
-    <p>No. Outdraft is a standalone app: no Overwolf, no launcher, no account. Install it and run it next to Dota 2.</p></details>
-  <details><summary>How is it different from Dota Plus?</summary>
-    <p>Outdraft is free and shows how every pick changes the win chance of the whole draft, who the enemy can still answer with, picks from your own pool and bans against it. In the match its Agent tells you what to buy next and when, against these exact enemies.</p></details>
-  <details><summary>Is it free?</summary>
-    <p>Yes, during the beta. In return we need your feedback: what breaks, what feels awkward, what to fix and what you would like to see. <a href="https://tally.so/r/D4lK4E" target="_blank" rel="noopener">Leave feedback</a>.</p></details>
-</div></section>
-
-<section id="privacy"><div class="wrap">
-  <h2>Privacy</h2>
-  <div class="card privacy"><ul>
-    <li>Anonymous usage and match stats only, can be turned off.</li>
-    <li>Screenshots never leave your PC.</li>
-    <li>For bans we keep your public STRATZ stats.</li>
-  </ul></div>
+<section class="sec final" data-section="final"><div class="wrap">
+  <h2>Win the draft. <span>Then play it right.</span></h2>
+  <div class="cta" style="align-items:center"><a class="btn download-btn" data-platform="windows" data-place="bottom" data-swap="Download for Linux" href="https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-windows-x86_64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.1 10.4 4v7.1H3zm0 13.8 7.4 1.1v-7H3zm8.3 1.2L21 21.5v-8.5h-9.7zm0-16.2V11H21V2.5z"/></svg><span data-label>Download for Windows</span></a>
+    <a class="alt download-btn" data-platform="linux" data-place="bottom-alt" data-other="or for Windows" href="https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-linux-x86_64.AppImage">or for Linux (AppImage)</a></div>
+  <div class="mobile" style="max-width:420px;margin:0 auto"><b>Outdraft is a PC app</b><p>It runs next to Dota 2 on Windows or Linux. Send yourself the link and open it on your PC.</p>
+    <div class="row"><button class="btn" type="button" data-share>Send me the link</button></div></div>
+  <p class="ver">Version 0.10.0 · updated 4 Dec 2026 · patch 7.42 · <a href="https://github.com/vshtykhnov/outdraft-releases/releases">Release notes</a></p>
 </div></section>
 
 <div class="wrap">
   <footer><span>© 2026 Outdraft · Not affiliated with Valve</span>
-    <nav class="links"><a href="/en/tour/">Tour</a><a href="https://discord.gg/bRPSQ8bjX6" target="_blank" rel="noopener">Discord</a><a href="https://tally.so/r/D4lK4E">Feedback</a><a href="#privacy">Privacy</a><a href="https://github.com/vshtykhnov/outdraft-releases/releases">All releases</a></nav>
+    <nav class="links"><a href="/en/how-to-use/windows/">How to use</a><a href="/en/patch-7-42/">Patch 7.42</a><a href="https://discord.gg/bRPSQ8bjX6" target="_blank" rel="noopener" data-track="discord-footer">Discord</a><a href="https://github.com/vshtykhnov/outdraft-releases/releases">Release notes</a></nav>
   </footer>
 </div>
-
 <script>
-  document.querySelectorAll('.download-btn').forEach(a => a.addEventListener("click", () => posthog.capture("download_clicked", { platform: a.dataset.platform })));
-  (() => {
-    // Agent, the draft, the build, then the pace: a new screen every few seconds; with motion turned down, no fade.
-    const slides = [...document.querySelectorAll('.hero-slides .ov-img')];
-    if (slides.length < 2) return;
-    let current = 0;
-    setInterval(() => {
-      slides[current].classList.remove('is-on');
-      current = (current + 1) % slides.length;
-      slides[current].classList.add('is-on');
-    }, 3500);
-  })();
-  // Old links used ?lang=; send them to the language path.
-  (() => {
-    const lang = new URLSearchParams(location.search).get('lang');
-    if (['en', 'ru', 'uk'].includes(lang)) location.replace('/' + lang + '/');
-  })();
+(() => {
+  const lang = document.documentElement.lang;
+  const send = (event, props) => { try { posthog.capture(event, Object.assign({ lang }, props)); } catch (e) {} };
+  document.querySelectorAll('.download-btn').forEach(a => a.addEventListener('click', () =>
+    send('download_clicked', { platform: a.dataset.platform, place: a.dataset.place || 'page' })));
+  document.querySelectorAll('[data-track]').forEach(a => a.addEventListener('click', () =>
+    send('community_clicked', { place: a.dataset.track })));
+  document.querySelectorAll('details[data-question]').forEach(d => d.addEventListener('toggle', () => {
+    if (d.open) send('faq_opened', { question: d.dataset.question });
+  }));
+  const seen = new Set();
+  if ('IntersectionObserver' in window) {
+    const watch = new IntersectionObserver(entries => entries.forEach(e => {
+      const name = e.target.dataset.section;
+      if (e.isIntersecting && !seen.has(name)) { seen.add(name); send('section_viewed', { section: name }); watch.unobserve(e.target); }
+    }), { threshold: .4 });
+    document.querySelectorAll('[data-section]').forEach(s => watch.observe(s));
+  }
+  // The page in the visitor's own language, offered once, if there is one.
+  const bar = document.querySelector('.offer');
+  const want = (navigator.language || '').toLowerCase().slice(0, 2);
+  const to = { ru: 'ru', uk: 'uk', be: 'ru', kk: 'ru' }[want] || (lang !== 'en' && !['ru', 'uk'].includes(want) ? 'en' : null);
+  let dismissed = false;
+  try { dismissed = localStorage.getItem('od-lang-offer') === '1'; } catch (e) {}
+  const link = bar && to && to !== lang && bar.querySelector('[data-offer="' + to + '"]');
+  if (link && !dismissed) {
+    bar.querySelector('[data-offer-text]').textContent = {"ru":"Есть версия на русском","uk":"Є версія українською","en":"This page is in English"}[to];
+    link.hidden = false;
+    bar.classList.add('is-on');
+    send('lang_offer', { action: 'shown', to });
+    link.addEventListener('click', () => send('lang_offer', { action: 'accepted', to }));
+    bar.querySelector('button').addEventListener('click', () => {
+      bar.classList.remove('is-on');
+      try { localStorage.setItem('od-lang-offer', '1'); } catch (e) {}
+      send('lang_offer', { action: 'dismissed', to });
+    });
+  }
+})();
+</script>
+<script>
+(() => {
+  const ua = navigator.userAgent;
+  const lang = document.documentElement.lang;
+  const send = (event, props) => { try { posthog.capture(event, Object.assign({ lang }, props)); } catch (e) {} };
+  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
+  if (mobile) document.body.classList.add('is-mobile');
+  else if (/Macintosh|Mac OS X/.test(ua)) document.body.classList.add('is-mac');
+  else if (/Linux|X11/.test(ua)) document.querySelectorAll('[data-swap]').forEach(a => {
+    a.href = "https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-linux-x86_64.AppImage"; a.dataset.platform = 'linux';
+    a.querySelector('[data-label]').textContent = a.dataset.swap;
+    const other = a.closest('.cta') && a.closest('.cta').querySelector('[data-other]');
+    if (other) { other.href = "https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-windows-x86_64.exe"; other.dataset.platform = 'windows'; other.textContent = other.dataset.other; }
+  });
+  document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', async () => {
+    const link = location.origin + location.pathname;
+    try {
+      if (navigator.share) { await navigator.share({ title: 'Outdraft', url: link }); send('mobile_cta', { action: 'share' }); return; }
+      await navigator.clipboard.writeText(link); b.textContent = "Link copied"; send('mobile_cta', { action: 'copy' });
+    } catch (e) {}
+  }));
+})();
 </script>
 </body>
 </html>

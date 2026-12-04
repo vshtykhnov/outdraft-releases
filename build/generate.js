@@ -1,596 +1,250 @@
 #!/usr/bin/env node
 /**
- * Outdraft Landing Page Generator
- * 
- * Generates static HTML pages for each language (/en/, /ru/, /uk/) and a root index.html
- * with proper SEO tags including hreflang, Open Graph, Twitter Cards, and JSON-LD.
+ * Builds outdraft.org: the home page in each language (/, /ru/, /uk/, and /en/ the same as /), the how-to pages, the
+ * patch page, the sitemap, robots.txt and the 404 page.
+ * Usage: node build/generate.js [outDir]
  */
-
 const fs = require('fs');
 const path = require('path');
-const { EN, RU, UK, META } = require('./translations');
-const { COMMUNITY_URL, COMMUNITY_SVG } = require('./community');
-const { uploadDate } = require('./generate-articles');
-// The narrated tour, also shown in the landing's "see it in a match" block (build/make-tour-video.py).
-const TOUR_VIDEOS = require('./tour-videos.json');
+const S = require('./site');
+const { EN, RU, UK } = require('./translations');
+const howTo = require('./how-to');
+const patch = require('./patch');
 
-const LANGS = ['en', 'ru', 'uk'];
 const DICTS = { en: EN, ru: RU, uk: UK };
-const DOMAIN = 'https://outdraft.org';
-const SOFTWARE_VERSION = '0.6.0';
-const WINDOWS_DOWNLOAD = 'https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-windows-x86_64.exe';
-const LINUX_DOWNLOAD = 'https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-linux-x86_64.AppImage';
-const GUIDE_PATHS = ['guides', 'why-i-keep-losing', 'can-you-win-in-draft', 'last-pick-counter-math', 'cant-kill-this-hero'];
-const GUIDES_LAST_MOD = '2026-10-19';
-const HOW_TO_PATHS = ['how-to-use/windows', 'how-to-use/linux'];
-const HOW_TO_LAST_MOD = '2026-10-31';
 
-const LANG_NAMES = { en: 'en', ru: 'ru', uk: 'uk' };
-// Hero slides in order: media/hero-<name>.png, with a .webp next to each.
-const HERO_SLIDES = ['agent', 'picks', 'build', 'live'];
+const WINDOWS_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.1 10.4 4v7.1H3zm0 13.8 7.4 1.1v-7H3zm8.3 1.2L21 21.5v-8.5h-9.7zm0-16.2V11H21V2.5z"/></svg>';
+const SHIELD = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.7 7.5 9 4.3-1.3 7.5-4.6 7.5-9V6z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/></svg>';
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>';
 
-// English is served at "/"; /en/ is the same page, so it points its canonical and hreflang there.
-function homeUrl(lang) {
-  return lang === 'en' ? `${DOMAIN}/` : `${DOMAIN}/${lang}/`;
+// A frame still to be shot: same size as the picture that replaces it, with what to capture written on it.
+function placeholder(label, { hero = false } = {}) {
+  return `<div class="ph${hero ? ' ph-hero' : ''}" role="img" aria-label="${S.esc(label)}">
+        ${hero ? `<span class="ph-play">${PLAY}</span>` : ''}<span class="ph-label">${S.esc(label)}</span>
+      </div>`;
 }
 
-function getLastMod() {
-  return new Date().toISOString().split('T')[0];
-}
+const HOME_CSS = `
+    .hero { display: grid; grid-template-columns: .95fr 1.05fr; gap: 48px; align-items: center; padding: 40px 0 64px; }
+    .hero .tag { margin-bottom: 18px; }
+    .hero h1 { font-size: 15px; line-height: 1.4; margin: 0 0 12px; font-weight: 600; color: var(--muted); }
+    .headline { font-size: 54px; line-height: 1.04; margin: 0 0 20px; letter-spacing: -1.8px; font-weight: 800; }
+    .headline span { color: var(--accent); }
+    .hero .lead { color: #c9d2cc; font-size: 18px; margin: 0 0 28px; max-width: 30em; }
+    .cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .cta .btn { font-size: 17px; padding: 16px 28px; }
+    .alt { font-size: 14px; color: var(--muted); } .alt a { color: var(--text); }
+    .facts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+    .facts li::before { content: "✓"; color: var(--accent); font-weight: 800; margin-right: 6px; }
+    .trust { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
+             background: var(--panel); font-size: 14px; color: var(--muted); max-width: 32em; }
+    .trust svg { flex: none; width: 20px; height: 20px; color: var(--r); margin-top: 1px; }
+    .trust a { display: block; margin-top: 4px; color: var(--text); font-size: 13px; }
+    .mac { display: none; font-size: 14px; color: var(--warn); }
+    .mobile { display: none; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    .mobile b { display: block; font-size: 17px; margin-bottom: 4px; } .mobile p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+    .mobile .row { display: flex; flex-direction: column; gap: 10px; }
+    body.is-mobile .cta { display: none; } body.is-mobile .mobile { display: block; }
+    body.is-mac .mac { display: block; }
+    .ph { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; padding: 24px;
+          border: 1px dashed #3a4a48; text-align: center;
+          background: radial-gradient(90% 90% at 15% 10%, rgba(93,202,165,.16), transparent 60%),
+                      radial-gradient(80% 90% at 90% 100%, rgba(226,75,74,.13), transparent 60%),
+                      repeating-linear-gradient(135deg, #121817 0 18px, #141b1a 18px 36px); }
+    .ph-hero { aspect-ratio: 16 / 10; box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+    .ph-label { max-width: 26em; font-size: 14px; color: var(--muted); }
+    .ph-play { position: absolute; top: 18px; left: 18px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+               background: rgba(180,229,154,.15); color: var(--accent); } .ph-play svg { width: 20px; height: 20px; }
+    .sec { padding: 72px 0; border-top: 1px solid #172020; }
+    .sec h2 { font-size: 36px; line-height: 1.15; letter-spacing: -1px; margin: 0 0 40px; text-align: center; }
+    .shots { display: grid; gap: 56px; }
+    .shot { display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: center; }
+    .shot:nth-child(even) { grid-template-columns: .75fr 1.25fr; } .shot:nth-child(even) .ph { order: 2; }
+    .shot h3 { font-size: 24px; letter-spacing: -.4px; margin: 0 0 10px; }
+    .shot p { margin: 0; color: var(--muted); font-size: 17px; }
+    .shot .n { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .08em; color: var(--accent); margin-bottom: 8px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+    .step { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    .step b { display: flex; align-items: center; gap: 10px; font-size: 18px; margin-bottom: 6px; }
+    .step b::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+                      background: #1d2a1a; color: var(--accent); font-size: 14px; }
+    .step span { color: var(--muted); }
+    .guide { text-align: center; margin: 22px 0 0; color: var(--muted); font-size: 15px; } .guide a { color: var(--text); }
+    .faq { max-width: 760px; margin: 0 auto; }
+    .community { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; padding: 28px; border-radius: 18px;
+                 border: 1px solid rgba(88,101,242,.35); background: radial-gradient(120% 140% at 0% 0%, rgba(88,101,242,.18), transparent 60%), var(--panel); }
+    .community .koma { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: #0e1312; color: var(--text); }
+    .community .koma svg { width: 38px; height: 38px; }
+    .community h2 { font-size: 24px; margin: 0 0 4px; text-align: left; letter-spacing: -.4px; }
+    .community p { margin: 0; color: var(--muted); }
+    .community .btn { background: #5865F2; color: #fff; box-shadow: 0 6px 24px -8px rgba(88,101,242,.7); }
+    .final { text-align: center; }
+    .final h2 { margin-bottom: 16px; }
+    .final .ver { margin: 16px 0 0; color: var(--faint); font-size: 14px; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding: 12px 0 44px; }
+      .headline { font-size: 38px; letter-spacing: -1.2px; }
+      .cta { align-items: stretch; } .sec { padding: 48px 0; } .sec h2 { font-size: 28px; margin-bottom: 28px; }
+      .shot, .shot:nth-child(even) { grid-template-columns: 1fr; gap: 16px; } .shot:nth-child(even) .ph { order: 0; }
+      .steps { grid-template-columns: 1fr; }
+      .community { grid-template-columns: 1fr; text-align: center; justify-items: center; } .community h2 { text-align: center; }
+    }`;
 
-// FAQ order on the page, by translation key number.
-const FAQ_KEYS = [1, 2, 3, 5, 6, 4];
-// Questions left out of the FAQPage markup (they stay on the page): 2 is the one about bans.
-const FAQ_SCHEMA_SKIP = [2];
+// The home page's own behaviour: the visitor's OS picks the button; a phone gets "send me the link" instead.
+const HOME_SCRIPT = (dict) => `
+<script>
+(() => {
+  const ua = navigator.userAgent;
+  const lang = document.documentElement.lang;
+  const send = (event, props) => { try { posthog.capture(event, Object.assign({ lang }, props)); } catch (e) {} };
+  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
+  if (mobile) document.body.classList.add('is-mobile');
+  else if (/Macintosh|Mac OS X/.test(ua)) document.body.classList.add('is-mac');
+  else if (/Linux|X11/.test(ua)) document.querySelectorAll('[data-swap]').forEach(a => {
+    a.href = ${JSON.stringify(S.LINUX_DOWNLOAD)}; a.dataset.platform = 'linux';
+    a.querySelector('[data-label]').textContent = a.dataset.swap;
+    const other = a.closest('.cta') && a.closest('.cta').querySelector('[data-other]');
+    if (other) { other.href = ${JSON.stringify(S.WINDOWS_DOWNLOAD)}; other.dataset.platform = 'windows'; other.textContent = other.dataset.other; }
+  });
+  document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', async () => {
+    const link = location.origin + location.pathname;
+    try {
+      if (navigator.share) { await navigator.share({ title: 'Outdraft', url: link }); send('mobile_cta', { action: 'share' }); return; }
+      await navigator.clipboard.writeText(link); b.textContent = ${JSON.stringify(dict.mobileCopied)}; send('mobile_cta', { action: 'copy' });
+    } catch (e) {}
+  }));
+})();
+</script>`;
 
-function stripTags(str) {
-  return str.replace(/<[^>]+>/g, '');
-}
-
-function escapeHtml(str) {
-  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-function generateHreflangTags(currentLang) {
-  let tags = '';
-  for (const lang of LANGS) {
-    tags += `  <link rel="alternate" hreflang="${lang}" href="${homeUrl(lang)}">\n`;
-  }
-  tags += `  <link rel="alternate" hreflang="x-default" href="${DOMAIN}/">`;
-  return tags;
-}
-
-function generateOpenGraphTags(lang) {
-  const meta = META[lang];
-  const locale = { en: 'en_US', ru: 'ru_RU', uk: 'uk_UA' }[lang];
-  const altLocales = LANGS.filter(l => l !== lang).map(l => ({ en: 'en_US', ru: 'ru_RU', uk: 'uk_UA' }[l]));
-  
-  let tags = `  <meta property="og:type" content="website">
-  <meta property="og:url" content="${DOMAIN}/${lang}/">
-  <meta property="og:title" content="${escapeHtml(meta.title)}">
-  <meta property="og:description" content="${escapeHtml(meta.description)}">
-  <meta property="og:image" content="${DOMAIN}/media/og-image.png?v=2">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:locale" content="${locale}">`;
-  
-  for (const alt of altLocales) {
-    tags += `\n  <meta property="og:locale:alternate" content="${alt}">`;
-  }
-  
-  return tags;
-}
-
-function generateTwitterCardTags(lang) {
-  const meta = META[lang];
-  return `  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${escapeHtml(meta.title)}">
-  <meta name="twitter:description" content="${escapeHtml(meta.description)}">
-  <meta name="twitter:image" content="${DOMAIN}/media/og-image.png?v=2">`;
-}
-
-function generateJsonLd(lang) {
-  const meta = META[lang];
+function buildHome(lang) {
   const dict = DICTS[lang];
-  
-  const softwareApp = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Outdraft",
-    "applicationCategory": "GameApplication",
-    "operatingSystem": "Windows, Linux",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "description": meta.description,
-    "downloadUrl": WINDOWS_DOWNLOAD,
-    "softwareVersion": SOFTWARE_VERSION,
-    "author": {
-      "@type": "Organization",
-      "name": "Outdraft"
-    }
-  };
+  const u = S.UI[lang];
+  const linuxLabel = { en: 'Download for Linux', ru: 'Скачать для Linux', uk: 'Завантажити для Linux' }[lang];
+  const windowsAlt = { en: 'or for Windows', ru: 'или для Windows', uk: 'або для Windows' }[lang];
+  const version = dict.versionLine.replace('{version}', S.VERSION).replace('{date}', S.localDate(lang, S.RELEASED)).replace('{patch}', S.PATCH);
+  const howToWin = `/${lang}/how-to-use/windows/`;
+  const downloadButton = place => `<a class="btn download-btn" data-platform="windows" data-place="${place}" data-swap="${S.esc(linuxLabel)}" href="${S.WINDOWS_DOWNLOAD}">${WINDOWS_ICON}<span data-label>${dict.download}</span></a>`;
 
-  const video = TOUR_VIDEOS[lang];
-  const videoObject = {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": dict.demoTitle,
-    "description": meta.description,
-    "thumbnailUrl": `${DOMAIN}/media/tour/03-suggestions.png`,
-    "contentUrl": `${DOMAIN}/media/tour/${video.file}`,
-    "uploadDate": uploadDate(video.date),
-    "duration": `PT${Math.floor(video.seconds / 60)}M${Math.round(video.seconds % 60)}S`,
-    "inLanguage": lang
-  };
+  const jsonld = [
+    { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Outdraft', applicationCategory: 'GameApplication',
+      operatingSystem: 'Windows 10, Windows 11, Linux', softwareVersion: S.VERSION, dateModified: S.RELEASED, inLanguage: lang,
+      description: dict.description, downloadUrl: S.WINDOWS_DOWNLOAD, url: S.url(lang), image: `${S.DOMAIN}/media/og-image.png?v=3`,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Organization', name: 'Outdraft', url: S.DOMAIN } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: dict.faq.map(([, q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: S.strip(a) } })) },
+  ];
 
-  // The same questions as the FAQ section, so search can show them as answers.
-  const faqPage = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": FAQ_KEYS.filter(n => !FAQ_SCHEMA_SKIP.includes(n)).map(n => ({
-      "@type": "Question",
-      "name": dict[`q${n}`],
-      "acceptedAnswer": { "@type": "Answer", "text": stripTags(dict[`a${n}`]) }
-    }))
-  };
+  return `${S.head(lang, { title: dict.metaTitle, description: dict.description, jsonld, css: HOME_CSS })}
+${S.header(lang, '', null)}
 
-  return `  <script type="application/ld+json">${JSON.stringify(softwareApp)}</script>
-  <script type="application/ld+json">${JSON.stringify(videoObject)}</script>
-  <script type="application/ld+json">${JSON.stringify(faqPage)}</script>`;
-}
-
-function generateFaviconTags() {
-  return `  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">`;
-}
-
-function generateLanguagePage(lang, { root = false } = {}) {
-  const dict = DICTS[lang];
-  const meta = META[lang];
-  const pageUrl = homeUrl(lang);
-  const brandHref = lang === 'en' ? '/' : `/${lang}/`;
-  const current = (l) => (lang === l ? ' aria-current="page"' : '');
-
-  return `<!doctype html>
-<html lang="${lang}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escapeHtml(meta.title)}</title>
-  <link rel="canonical" href="${pageUrl}">
-  <meta name="description" content="${escapeHtml(meta.description)}">
-${generateHreflangTags(lang)}
-${generateFaviconTags()}
-${generateOpenGraphTags(lang).replace(`${DOMAIN}/${lang}/`, pageUrl)}
-${generateTwitterCardTags(lang)}
-${generateJsonLd(lang)}
-  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-  <style>
-    @font-face {
-      font-family: 'Inter';
-      src: url('/fonts/inter-var.woff2') format('woff2');
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: swap;
-    }
-    :root {
-      --bg: #0a0d12; --panel: #10151c; --card: #141a22; --line: #222b37;
-      --text: #e8edf4; --muted: #8b95a5; --r: #5DCAA5; --d: #E24B4A;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--text);
-           font: 16px/1.6 Inter, system-ui, sans-serif; }
-    a { color: inherit; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-    .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; }
-    .brand svg { width: 32px; height: 32px; }
-    .right { display: flex; align-items: center; gap: 22px; }
-    .links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
-    .links a { text-decoration: none; }
-    .links a:hover { color: var(--text); }
-    .lang { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-    .lang a { background: none; border: 0; color: var(--muted); font: 600 13px Inter, sans-serif;
-              padding: 6px 10px; text-decoration: none; }
-    .lang a:hover { color: var(--text); }
-    .lang a[aria-current="page"] { background: #1c2430; color: var(--text); }
-    .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding: 56px 0 72px; }
-    .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
-    .tag { display: inline-block; font-size: 13px; color: var(--r); border: 1px solid #2c4a40;
-           background: #10221c; padding: 4px 10px; border-radius: 999px; }
-    h1 { font-size: 15px; line-height: 1.4; margin: 0 0 10px; font-weight: 700; color: var(--muted); }
-    .headline { font-size: 52px; line-height: 1.05; margin: 0 0 18px; letter-spacing: -1.5px; font-weight: 800; }
-    .headline .r { color: var(--r); } .headline .d { color: var(--d); }
-    .lead { color: var(--muted); font-size: 18px; margin: 0 0 28px; max-width: 30em; }
-    .cta { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-    .downloads { display: flex; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 184px; padding: 12px 18px; border-radius: 9px;
-           background: var(--r); color: #05140e; font-weight: 700; text-decoration: none; }
-    .btn:hover { filter: brightness(1.08); }
-    .btn.linux { background: transparent; border: 1px solid var(--line); color: var(--muted); font-weight: 600; }
-    .btn.linux:hover { border-color: var(--r); color: var(--text); filter: none; }
-    .sub { font-size: 13px; color: var(--muted); }
-    /* Discord in the hero: a soft glow that breathes, so it is seen without shouting. */
-    .community-note { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px 4px 9px; border-radius: 999px;
-                      font-size: 13px; font-weight: 600; line-height: 1.6; color: #c9cdfb; text-decoration: none;
-                      border: 1px solid rgba(88,101,242,.45); background: rgba(88,101,242,.10);
-                      animation: discord-glow 2.8s ease-in-out infinite; }
-    .community-note svg { width: 16px; height: 16px; color: #8c96ff; }
-    .community-note:hover { color: #fff; background: rgba(88,101,242,.22); border-color: #5865F2; animation-play-state: paused; }
-    @keyframes discord-glow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(88,101,242,0); text-shadow: none; }
-      50% { box-shadow: 0 0 18px 2px rgba(88,101,242,.45); text-shadow: 0 0 10px rgba(140,150,255,.7); }
-    }
-    @media (prefers-reduced-motion: reduce) { .community-note { animation: none; box-shadow: 0 0 12px rgba(88,101,242,.35); } }
-    .community-top { display: inline-flex; align-items: center; color: var(--muted); }
-    .community-top:hover { color: #5865F2; }
-    .shot { position: relative; border-radius: 16px; padding: 18px; background:
-            radial-gradient(120% 90% at 0% 0%, #17322a 0%, transparent 55%),
-            radial-gradient(120% 90% at 100% 100%, #3a1a1a 0%, transparent 55%), var(--panel);
-            border: 1px solid var(--line); }
-    .hero-slides { display: grid; }
-    .hero-slides picture { display: contents; }
-    .hero-slides .ov-img { grid-area: 1 / 1; opacity: 0; transition: opacity .7s ease; }
-    .hero-slides .ov-img.is-on { opacity: 1; }
-    @media (prefers-reduced-motion: reduce) { .hero-slides .ov-img { transition: none; } }
-    .ov-img { display: block; width: 100%; height: auto; border-radius: 10px;
-             -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
-    .demo-box { padding: 0; overflow: hidden; }
-    .demo-box summary { padding: 20px 22px; display: flex; align-items: center; gap: 14px; }
-    .demo-play { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #10221c; color: var(--r); font-size: 15px; }
-    .demo-kicker { display: block; color: var(--r); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .demo-title { display: block; font-size: 20px; margin-top: 1px; }
-    .demo-body { padding: 0 22px 22px; }
-    .demo-tour { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-    .demo-tour p { margin: 0; color: var(--muted); }
-    .demo-tour a { display: inline-flex; padding: 9px 13px; border: 1px solid #2c4a40; border-radius: 8px; background: #10221c;
-                   color: var(--r); font-weight: 700; text-decoration: none; }
-    .demo { display: block; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 380 / 350; border-radius: 12px; border: 1px solid var(--line); background: #000; }
-    section { padding: 64px 0; border-top: 1px solid #141b24; scroll-margin-top: 8px; }
-    h2 { font-size: 30px; margin: 0 0 24px; letter-spacing: -.5px; }
-    h2.title { font-size: 40px; font-weight: 800; letter-spacing: -1px; text-align: center; margin-bottom: 32px; }
-    h2.title .r { color: var(--r); }
-    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    @media (max-width: 980px) { .grid4 { grid-template-columns: repeat(2, 1fr); } }
-    .model-flow { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .model-factor { position: relative; padding: 22px 26px; }
-    .model-factor:first-child { padding-left: 0; }
-    .model-factor + .model-factor { border-left: 1px solid var(--line); }
-    .model-factor + .model-factor::before { content: "+"; position: absolute; left: -12px; top: 50%; transform: translateY(-50%);
-                                           width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%;
-                                           background: var(--bg); color: var(--muted); font-weight: 700; }
-    .model-factor span { color: var(--r); font-size: 12px; font-weight: 800; letter-spacing: .08em; }
-    .model-factor h3 { margin: 5px 0 4px; font-size: 17px; }
-    .model-factor p { margin: 0; color: var(--muted); font-size: 14px; }
-    .model-result { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; margin-top: 20px; max-width: 820px; }
-    .model-result span { color: var(--r); font-size: 24px; font-weight: 800; line-height: 1.2; }
-    .model-result p { margin: 0; color: var(--muted); }
-    .feature-group + .feature-group { margin-top: 40px; }
-    .feature-group > h3 { margin: 0 0 14px; font-size: 21px; }
-    .card h4 { margin: 0 0 6px; font-size: 16px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
-    .card h3 { margin: 10px 0 6px; font-size: 17px; }
-    .card p { margin: 0; color: var(--muted); font-size: 15px; }
-    .steps { counter-reset: s; }
-    .steps .card h3::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center;
-           width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; background: #1c2430; color: var(--r); font-size: 14px; }
-    details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; }
-    summary { cursor: pointer; font-weight: 700; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; float: right; color: var(--muted); }
-    details[open] summary::after { content: "–"; }
-    .demo-box summary::after { margin-left: auto; }
-    details p { color: var(--muted); margin: 10px 0 0; }
-    .ss { margin-top: 12px; border: 1px solid #2a4f7a; background: #0e2240; border-radius: 8px; padding: 14px; font-size: 13px; color: #c8dcf5; }
-    .ss b { display: block; font-size: 15px; margin-bottom: 4px; color: #fff; }
-    .privacy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-    .privacy li { color: var(--muted); padding-left: 22px; position: relative; }
-    .privacy li::before { content: "✓"; position: absolute; left: 0; color: var(--r); font-weight: 700; }
-    footer { padding: 32px 0 48px; border-top: 1px solid #141b24; color: var(--muted); font-size: 14px;
-             display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    footer .links { display: flex; flex-wrap: wrap; row-gap: 8px; }
-    @media (max-width: 820px) {
-      .wrap { padding: 0 16px; }
-      .hero { grid-template-columns: 1fr; gap: 32px; padding: 16px 0 48px; }
-      .headline { font-size: 34px; letter-spacing: -1px; }
-      .lead { font-size: 16px; margin-bottom: 22px; }
-      .cta { align-items: stretch; text-align: center; }
-      .downloads { flex-direction: column; }
-      .shot { padding: 12px; }
-      .model-flow { grid-template-columns: 1fr; }
-      .model-factor, .model-factor:first-child { padding: 16px 0; }
-      .model-factor + .model-factor { border-left: 0; border-top: 1px solid var(--line); }
-      .model-factor + .model-factor::before { display: none; }
-      section { padding: 44px 0; }
-      h2 { font-size: 24px; margin-bottom: 20px; }
-      h2.title { font-size: 28px; margin-bottom: 22px; }
-      .grid3, .grid4 { grid-template-columns: 1fr; gap: 10px; }
-      .card { padding: 16px; }
-      .top .links { display: none; }
-      footer { flex-direction: column; }
-    }
-  </style>
-  <script>
-    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister identify alias set_config reset opt_in_capturing opt_out_capturing has_opted_out_capturing get_distinct_id get_property".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-    posthog.init("phc_tXqHeZPMF6h8Ls2ETXPWwyt8392FjHPi3TkW8wiMrmcf", {api_host: "https://eu.i.posthog.com", persistence: "localStorage", person_profiles: "never"});
-  </script>
-</head>
-<body>
 <div class="wrap">
-  <header class="top">
-    <a class="brand" href="${brandHref}"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#141414"/><g fill="none" stroke-width="7"><circle cx="32" cy="32" r="17" stroke="#5DCAA5" stroke-dasharray="48 59" transform="rotate(-90 32 32)"/><circle cx="32" cy="32" r="17" stroke="#E24B4A" stroke-dasharray="48 59" transform="rotate(90 32 32)"/></g></svg>Outdraft</a>
-    <div class="right">
-      <nav class="links"><a href="/${lang}/how-to-use/windows/">${dict.navHowTo}</a><a href="/${lang}/tour/">${dict.navTour}</a><a href="/${lang}/guides/">${dict.navGuides}</a><a href="#features">${dict.navFeatures}</a><a href="#start">${dict.navStart}</a><a href="#faq">${dict.navFaq}</a></nav>
-      <a class="community-top" href="${COMMUNITY_URL}" target="_blank" rel="noopener" aria-label="Discord" title="Discord">${COMMUNITY_SVG}</a>
-      <nav class="lang" role="group" aria-label="Language"><a href="/"${current('en')}>EN</a><a href="/ru/"${current('ru')}>RU</a><a href="/uk/"${current('uk')}>UA</a></nav>
-    </div>
-  </header>
-
-  <div class="hero">
+  <div class="hero" data-section="hero">
     <div>
-      <div class="tags"><span class="tag">${dict.tag}</span><a class="community-note" href="${COMMUNITY_URL}" target="_blank" rel="noopener">${COMMUNITY_SVG}<span>${dict.communityJoin}</span></a></div>
+      <span class="tag">${dict.facts[0]} · Windows &amp; Linux · v${S.VERSION}</span>
       <h1>${dict.h1}</h1>
-      <p class="headline">${dict.title}</p>
+      <p class="headline">${dict.headline}</p>
       <p class="lead">${dict.lead}</p>
       <div class="cta">
-        <div class="downloads">
-          <a class="btn download-btn" data-platform="windows" href="${WINDOWS_DOWNLOAD}">${dict.downloadWindows}</a>
-          <a class="btn download-btn linux" data-platform="linux" href="${LINUX_DOWNLOAD}">${dict.downloadLinux}</a>
-        </div>
+        ${downloadButton('hero')}
+        <a class="alt download-btn" data-platform="linux" data-place="hero-alt" data-other="${S.esc(windowsAlt)}" href="${S.LINUX_DOWNLOAD}">${dict.linux}</a>
+        <p class="mac">${dict.mac}</p>
+        <ul class="facts">${dict.facts.slice(1).map(f => `<li>${f}</li>`).join('')}</ul>
       </div>
+      <div class="mobile"><b>${dict.mobileTitle}</b><p>${dict.mobileText}</p>
+        <div class="row"><button class="btn" type="button" data-share>${dict.mobileShare}</button>
+          <a class="btn ghost" href="${S.COMMUNITY_URL}" target="_blank" rel="noopener" data-track="discord-mobile">Discord</a></div></div>
+      <div class="trust">${SHIELD}<span>${dict.trust}<a href="${howToWin}#install">${dict.smartscreen} →</a></span></div>
     </div>
-    <div class="shot" aria-hidden="true">
-      <div class="hero-slides">
-${HERO_SLIDES.map((name, i) => `        <picture><source srcset="/media/hero-${name}.webp?v=6" type="image/webp"><img class="ov-img${i === 0 ? ' is-on' : ''}" src="/media/hero-${name}.png?v=6" alt="${escapeHtml(dict[`heroAlt${i + 1}`])}" width="380" height="350" loading="${i === 0 ? 'eager' : 'lazy'}"></picture>`).join('\n')}
-      </div>
-    </div>
+    ${placeholder({ en: 'Video, 10–20 s, no sound: a pick in the draft, then the panels appearing over Dota in the match',
+                    ru: 'Видео 10–20 с без звука: пик на драфте, затем панели появляются поверх Доты в матче',
+                    uk: 'Відео 10–20 с без звуку: пік на драфті, потім панелі з’являються поверх Доти в матчі' }[lang], { hero: true })}
   </div>
 </div>
 
-<section id="playable"><div class="wrap">
-  <h2 class="title">${dict.whyTitle}</h2>
-  <div class="grid4">
-    <div class="card"><h3>${dict.playableTitle}</h3><p>${dict.playableFirst}</p></div>
-    <div class="card"><h3>${dict.metaTitle}</h3><p>${dict.metaText}</p></div>
-    <div class="card"><h3>${dict.buildTitle}</h3><p>${dict.buildText}</p></div>
-    <div class="card"><h3>${dict.clearTitle}</h3><p>${dict.clearText}</p></div>
+<section class="sec" data-section="shots"><div class="wrap">
+  <h2>${dict.shotsTitle}</h2>
+  <div class="shots">
+${dict.shots.map(([id, title, text, frame], i) => `    <div class="shot" id="${id}">
+      ${placeholder(frame)}
+      <div><span class="n">0${i + 1}</span><h3>${title}</h3><p>${text}</p></div>
+    </div>`).join('\n')}
   </div>
 </div></section>
 
-<section id="features"><div class="wrap">
-  <h2 class="title">${dict.featTitle}</h2>
-  <div class="feature-group">
-    <h3>${dict.draftTitle}</h3>
-    <div class="grid3">
-      <div class="card"><h4>${dict.d1t}</h4><p>${dict.d1}</p></div>
-      <div class="card"><h4>${dict.d2t}</h4><p>${dict.d2}</p></div>
-      <div class="card"><h4>${dict.d3t}</h4><p>${dict.d3}</p></div>
-      <div class="card"><h4>${dict.d4t}</h4><p>${dict.d4}</p></div>
-      <div class="card"><h4>${dict.d5t}</h4><p>${dict.d5}</p></div>
-      <div class="card"><h4>${dict.d6t}</h4><p>${dict.d6}</p></div>
-    </div>
-  </div>
-  <div class="feature-group">
-    <h3>${dict.agentTitle}</h3>
-    <p class="sub">${dict.agentLead}</p>
-    <div class="grid3">
-      <div class="card"><h4>${dict.k1t}</h4><p>${dict.k1}</p></div>
-      <div class="card"><h4>${dict.k2t}</h4><p>${dict.k2}</p></div>
-      <div class="card"><h4>${dict.k3t}</h4><p>${dict.k3}</p></div>
-      <div class="card"><h4>${dict.k4t}</h4><p>${dict.k4}</p></div>
-      <div class="card"><h4>${dict.k5t}</h4><p>${dict.k5}</p></div>
-      <div class="card"><h4>${dict.k6t}</h4><p>${dict.k6}</p></div>
-    </div>
-  </div>
-  <div class="feature-group">
-    <h3>${dict.gameTitle}</h3>
-    <div class="grid3">
-      <div class="card"><h4>${dict.g1t}</h4><p>${dict.g1}</p></div>
-      <div class="card"><h4>${dict.g2t}</h4><p>${dict.g2}</p></div>
-      <div class="card"><h4>${dict.g3t}</h4><p>${dict.g3}</p></div>
-      <div class="card"><h4>${dict.g4t}</h4><p>${dict.g4}</p></div>
-      <div class="card"><h4>${dict.g5t}</h4><p>${dict.g5}</p></div>
-      <div class="card"><h4>${dict.g6t}</h4><p>${dict.g6}</p></div>
-    </div>
+<section class="sec" id="start" data-section="steps"><div class="wrap">
+  <h2>${dict.stepsTitle}</h2>
+  <div class="steps">${dict.steps.map(([t, d]) => `<div class="step"><b>${t}</b><span>${d}</span></div>`).join('')}</div>
+  <p class="guide">${dict.guide} <a href="${howToWin}">Windows</a> · <a href="/${lang}/how-to-use/linux/">Linux</a></p>
+</div></section>
+
+<section class="sec" id="faq" data-section="faq"><div class="wrap">
+  <h2>${dict.faqTitle}</h2>
+  <div class="faq">
+${dict.faq.map(([id, q, a], i) => `    <details data-question="${id}"${i === 0 ? ' open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
   </div>
 </div></section>
 
-<section id="model"><div class="wrap">
-  <h2>${dict.modelTitle}</h2>
-  <p class="lead">${dict.modelLead}</p>
-  <div class="model-flow">
-    <div class="model-factor"><span>01</span><h3>${dict.m1t}</h3><p>${dict.m1}</p></div>
-    <div class="model-factor"><span>02</span><h3>${dict.m2t}</h3><p>${dict.m2}</p></div>
-    <div class="model-factor"><span>03</span><h3>${dict.m3t}</h3><p>${dict.m3}</p></div>
-  </div>
-  <div class="model-result"><span>=</span><p>${dict.modelResult}</p></div>
+<section class="sec" data-section="community"><div class="wrap">
+  <div class="community"><span class="koma">${S.KOMA}</span>
+    <div><h2>${dict.communityTitle}</h2><p>${dict.communityText}</p></div>
+    <a class="btn" href="${S.COMMUNITY_URL}" target="_blank" rel="noopener" data-track="discord-home">${S.COMMUNITY_SVG}${dict.communityCta}</a></div>
 </div></section>
 
-<section id="demo"><div class="wrap">
-  <details class="demo-box"><summary><span class="demo-play">▶</span><span><span class="demo-kicker">${dict.demoKicker}</span><span class="demo-title">${dict.demoTitle}</span></span></summary>
-    <div class="demo-body"><video class="demo" src="/media/tour/${TOUR_VIDEOS[lang].file}?v=${TOUR_VIDEOS[lang].version}" poster="/media/tour/03-suggestions.webp" controls playsinline preload="none"></video>
-      <div class="demo-tour"><p>${dict.tourText}</p><a href="/${lang}/tour/">${dict.tourLink}</a></div></div></details>
+<section class="sec final" data-section="final"><div class="wrap">
+  <h2>${dict.headline.replace('<br>', ' ')}</h2>
+  <div class="cta" style="align-items:center">${downloadButton('bottom')}
+    <a class="alt download-btn" data-platform="linux" data-place="bottom-alt" data-other="${S.esc(windowsAlt)}" href="${S.LINUX_DOWNLOAD}">${dict.linux}</a></div>
+  <div class="mobile" style="max-width:420px;margin:0 auto"><b>${dict.mobileTitle}</b><p>${dict.mobileText}</p>
+    <div class="row"><button class="btn" type="button" data-share>${dict.mobileShare}</button></div></div>
+  <p class="ver">${version} · <a href="${S.RELEASES}">${u.releases}</a></p>
 </div></section>
 
-<section id="start"><div class="wrap">
-  <h2>${dict.startTitle}</h2>
-  <div class="grid3 steps">
-    <div class="card"><h3>${dict.s1t}</h3><p>${dict.s1}</p></div>
-    <div class="card"><h3>${dict.s2t}</h3><p>${dict.s2}</p></div>
-    <div class="card"><h3>${dict.s3t}</h3><p>${dict.s3}</p></div>
-  </div>
-  <p class="sub" style="margin-top:18px">${dict.howToMore} <a href="/${lang}/how-to-use/windows/">Windows</a> · <a href="/${lang}/how-to-use/linux/">Linux</a></p>
-</div></section>
-
-<section id="faq"><div class="wrap">
-  <h2>FAQ</h2>
-  <details open><summary>${dict.q1}</summary>
-    <p>${dict.a1}</p>
-    <div class="ss"><b>${dict.ssTitle}</b>${dict.ssText} <u>${dict.ssMore}</u></div>
-  </details>
-${FAQ_KEYS.slice(1).map(n => `  <details><summary>${dict[`q${n}`]}</summary>
-    <p>${dict[`a${n}`]}</p></details>`).join('\n')}
-</div></section>
-
-<section id="privacy"><div class="wrap">
-  <h2>${dict.privTitle}</h2>
-  <div class="card privacy"><ul>
-    <li>${dict.p1}</li>
-    <li>${dict.p2}</li>
-    <li>${dict.p3}</li>
-  </ul></div>
-</div></section>
-
-<div class="wrap">
-  <footer><span>${dict.foot}</span>
-    <nav class="links"><a href="/${lang}/tour/">${dict.navTour}</a><a href="${COMMUNITY_URL}" target="_blank" rel="noopener">Discord</a><a href="https://tally.so/r/D4lK4E">${dict.feedback}</a><a href="#privacy">${dict.privTitle}</a><a href="https://github.com/vshtykhnov/outdraft-releases/releases">${dict.releases}</a></nav>
-  </footer>
-</div>
-
-<script>
-  document.querySelectorAll('.download-btn').forEach(a => a.addEventListener("click", () => posthog.capture("download_clicked", { platform: a.dataset.platform })));
-  (() => {
-    // Agent, the draft, the build, then the pace: a new screen every few seconds; with motion turned down, no fade.
-    const slides = [...document.querySelectorAll('.hero-slides .ov-img')];
-    if (slides.length < 2) return;
-    let current = 0;
-    setInterval(() => {
-      slides[current].classList.remove('is-on');
-      current = (current + 1) % slides.length;
-      slides[current].classList.add('is-on');
-    }, 3500);
-  })();${root ? `
-  // Old links used ?lang=; send them to the language path.
-  (() => {
-    const lang = new URLSearchParams(location.search).get('lang');
-    if (['en', 'ru', 'uk'].includes(lang)) location.replace('/' + lang + '/');
-  })();` : ''}
-</script>
-</body>
-</html>`;
+${S.footer(lang, HOME_SCRIPT(dict))}`;
 }
 
-// The root page is the English page under "/", plus a redirect for old ?lang= links.
-function generateRootPage() {
-  return generateLanguagePage('en', { root: true });
+function build404() {
+  const links = S.LANGS.map(l => `<a href="${S.homeHref(l)}">${{ en: 'Home', ru: 'На главную', uk: 'На головну' }[l]}</a>`).join(' · ');
+  return `${S.head('en', { title: 'Page not found | Outdraft', description: 'This page is gone. Outdraft is a free Dota 2 overlay for the draft and the match.', slug: '' })
+    .replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n  <link rel="canonical"')}
+${S.header('en', '', null)}
+<div class="ahead"><div class="wrap"><span class="tag">404</span><h1>This page is gone</h1>
+  <p class="lead">The tour and the old guides were retired with the new app. ${links}</p></div></div>
+${S.footer('en')}`;
 }
 
-function generateSitemap() {
-  const lastMod = getLastMod();
-  let sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+function buildSitemap() {
+  const today = new Date().toISOString().split('T')[0];
+  const urls = [
+    ...S.LANGS.map(l => S.sitemapEntry(l, '', today)),
+    ...howTo.SLUGS.flatMap(slug => S.LANGS.map(l => S.sitemapEntry(l, slug, howTo.UPDATED))),
+    ...S.LANGS.map(l => S.sitemapEntry(l, patch.SLUG, patch.MODIFIED)),
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>${DOMAIN}/</loc>
-    <lastmod>${lastMod}</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="${DOMAIN}/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="${DOMAIN}/ru/"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="${DOMAIN}/uk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${DOMAIN}/"/>
-  </url>`;
-  
-  for (const lang of LANGS.filter(l => l !== 'en')) {
-    sitemap += `
-  <url>
-    <loc>${DOMAIN}/${lang}/</loc>
-    <lastmod>${lastMod}</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="${DOMAIN}/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="${DOMAIN}/ru/"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="${DOMAIN}/uk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${DOMAIN}/"/>
-  </url>`;
-  }
-
-  sitemap += `
-
-  <!-- guides -->`;
-  for (const guidePath of GUIDE_PATHS) {
-    for (const lang of LANGS) {
-      sitemap += `
-  <url>
-    <loc>${DOMAIN}/${lang}/${guidePath}/</loc>
-    <lastmod>${GUIDES_LAST_MOD}</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="${DOMAIN}/en/${guidePath}/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="${DOMAIN}/ru/${guidePath}/"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="${DOMAIN}/uk/${guidePath}/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${DOMAIN}/en/${guidePath}/"/>
-  </url>`;
-    }
-  }
-  sitemap += `
-  <!-- /guides -->`;
-
-  sitemap += `
-
-  <!-- how-to -->`;
-  for (const howToPath of HOW_TO_PATHS) {
-    for (const lang of LANGS) {
-      sitemap += `
-  <url>
-    <loc>${DOMAIN}/${lang}/${howToPath}/</loc>
-    <lastmod>${HOW_TO_LAST_MOD}</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="${DOMAIN}/en/${howToPath}/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="${DOMAIN}/ru/${howToPath}/"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="${DOMAIN}/uk/${howToPath}/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${DOMAIN}/en/${howToPath}/"/>
-  </url>`;
-    }
-  }
-  sitemap += `
-  <!-- /how-to -->`;
-  
-  sitemap += `
-</urlset>`;
-  return sitemap;
+${urls.join('\n')}
+</urlset>
+`;
 }
 
-function generateRobotsTxt() {
-  return `User-agent: *
-Allow: /
-
-Sitemap: ${DOMAIN}/sitemap.xml`;
+function write(outDir, rel, html) {
+  const file = path.join(outDir, rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+  console.log(`  ${rel}`);
 }
 
 function main() {
   const outDir = process.argv[2] || path.join(__dirname, '..');
-  
-  console.log('Generating Outdraft landing pages...');
-  console.log(`Output directory: ${outDir}`);
-  
-  // Generate language-specific pages
-  for (const lang of LANGS) {
-    const langDir = path.join(outDir, lang);
-    if (!fs.existsSync(langDir)) {
-      fs.mkdirSync(langDir, { recursive: true });
-    }
-    const html = generateLanguagePage(lang);
-    fs.writeFileSync(path.join(langDir, 'index.html'), html);
-    console.log(`  Generated /${lang}/index.html`);
-  }
-  
-  // Generate root page
-  const rootHtml = generateRootPage();
-  fs.writeFileSync(path.join(outDir, 'index.html'), rootHtml);
-  console.log('  Generated /index.html');
-  
-  // Generate sitemap
-  const sitemap = generateSitemap();
-  fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap);
-  console.log('  Generated /sitemap.xml');
-  
-  // Generate robots.txt
-  const robots = generateRobotsTxt();
-  fs.writeFileSync(path.join(outDir, 'robots.txt'), robots);
-  console.log('  Generated /robots.txt');
-  
-  console.log('Done!');
+  console.log(`Building outdraft.org into ${outDir}`);
+  for (const lang of S.LANGS) write(outDir, `${lang}/index.html`, buildHome(lang));
+  // "/" is the English page; /en/ stays for old links and names "/" as canonical.
+  write(outDir, 'index.html', buildHome('en'));
+  for (const lang of S.LANGS) for (const slug of howTo.SLUGS) write(outDir, `${lang}/${slug}/index.html`, howTo.build(lang, slug));
+  for (const lang of S.LANGS) write(outDir, `${lang}/${patch.SLUG}/index.html`, patch.build(lang));
+  write(outDir, '404.html', build404());
+  write(outDir, 'sitemap.xml', buildSitemap());
+  write(outDir, 'robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${S.DOMAIN}/sitemap.xml\n`);
 }
 
 main();
