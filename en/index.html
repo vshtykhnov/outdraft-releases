@@ -31,7 +31,7 @@
   <meta name="twitter:description" content="Free Dota 2 helper for Windows and Linux: hero picks and win chance in the draft, then the item build, skills and neutral items right over the game. No Overwolf, no account.">
   <meta name="twitter:image" content="https://outdraft.org/media/og-image.png?v=3">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Outdraft","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11, Linux","softwareVersion":"0.10.0","dateModified":"2026-12-04","inLanguage":"en","description":"Free Dota 2 helper for Windows and Linux: hero picks and win chance in the draft, then the item build, skills and neutral items right over the game. No Overwolf, no account.","downloadUrl":"https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-windows-x86_64.exe","url":"https://outdraft.org/","image":"https://outdraft.org/media/og-image.png?v=3","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Outdraft","url":"https://outdraft.org"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I get banned for using it?","acceptedAnswer":{"@type":"Answer","text":"Outdraft only uses what Valve lets apps use: the official Game State Integration (the same one RGB-lighting and streaming apps use) and what you can see on your screen. It never reads or changes the game’s memory or files, and it never plays for you."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No account, no subscription. Tell us what to improve in the app or on Discord."}},{"@type":"Question","name":"Do I need Overwolf?","acceptedAnswer":{"@type":"Answer","text":"No. Outdraft is a standalone app: no Overwolf, no launcher, no account."}},{"@type":"Question","name":"How is it different from Dota Plus?","acceptedAnswer":{"@type":"Answer","text":"Outdraft is free, shows how each hero changes your whole draft’s win chance, and builds items against these exact enemies, right over the game."}},{"@type":"Question","name":"How do I start?","acceptedAnswer":{"@type":"Answer","text":"Install it, launch Dota 2 and pick your role on the panel over the game. Step by step: Windows · Linux."}},{"@type":"Question","name":"Windows warns about the installer?","acceptedAnswer":{"@type":"Answer","text":"Outdraft isn’t code-signed yet, and Windows warns about any new app until enough people have run it. Click More info → Run anyway. More."}},{"@type":"Question","name":"What does it collect?","acceptedAnswer":{"@type":"Answer","text":"Your Steam ID, read from Dota, goes to our server so it knows which heroes you play. With Help improve Outdraft on, it also sends anonymous usage stats and which match you played; your account is kept only as a one-way hash. Turn it off in the settings. Screenshots never leave your PC. Details."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I get banned for using it?","acceptedAnswer":{"@type":"Answer","text":"Outdraft only uses what Valve lets apps use: the official Game State Integration (the same one RGB-lighting and streaming apps use) and what you can see on your screen. It never reads or changes the game’s memory or files, and it never plays for you."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No account, no subscription. Tell us what to improve in the app or on Discord."}},{"@type":"Question","name":"Do I need Overwolf?","acceptedAnswer":{"@type":"Answer","text":"No. Outdraft is a standalone app: no Overwolf, no launcher, no account."}},{"@type":"Question","name":"How is it different from Dota Plus?","acceptedAnswer":{"@type":"Answer","text":"Outdraft is free, shows how each hero changes your whole draft’s win chance, and builds items against these exact enemies, right over the game."}},{"@type":"Question","name":"How do I start?","acceptedAnswer":{"@type":"Answer","text":"Install it, launch Dota 2 and pick your role on the panel over the game. Step by step: Windows · Linux."}},{"@type":"Question","name":"Windows warns about the installer?","acceptedAnswer":{"@type":"Answer","text":"Outdraft isn’t code-signed yet, and Windows warns about any new app until enough people have run it. Click More info → Run anyway. More."}}]}</script>
   <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face { font-family: 'Inter'; src: url('/fonts/inter-var.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
@@ -104,20 +104,13 @@
     .mobile .shared { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); font: 14px Inter, sans-serif; }
     body.is-mobile .cta { display: none; } body.is-mobile .mobile { display: block; }
     body.is-mac .mac { display: block; }
-    .ph { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; padding: 24px;
-          border: 1px dashed #3a4a48; text-align: center;
-          background: radial-gradient(90% 90% at 15% 10%, rgba(93,202,165,.16), transparent 60%),
-                      radial-gradient(80% 90% at 90% 100%, rgba(226,75,74,.13), transparent 60%),
-                      repeating-linear-gradient(135deg, #121817 0 18px, #141b1a 18px 36px); }
-    .ph-hero { aspect-ratio: 16 / 10; box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
-    .ph-label { max-width: 26em; font-size: 14px; color: var(--muted); }
-    .ph-play { position: absolute; top: 18px; left: 18px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-               background: rgba(180,229,154,.15); color: var(--accent); } .ph-play svg { width: 20px; height: 20px; }
+    .frame { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line);
+             box-shadow: 0 30px 80px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(180,229,154,.04); }
     .sec { padding: 72px 0; border-top: 1px solid #172020; }
     .sec h2 { font-size: 36px; line-height: 1.15; letter-spacing: -1px; margin: 0 0 40px; text-align: center; }
-    .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
-    .shot h3 { font-size: 21px; letter-spacing: -.3px; margin: 16px 0 6px; }
-    .shot p { margin: 0; color: var(--muted); font-size: 16px; }
+    .draftrow { display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center; }
+    .draftrow h2 { text-align: left; margin: 0 0 12px; }
+    .draftrow p { margin: 0; color: var(--muted); font-size: 18px; }
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
     .step { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
     .step b { display: flex; align-items: center; gap: 10px; font-size: 18px; margin-bottom: 6px; }
@@ -140,7 +133,7 @@
       .hero { grid-template-columns: 1fr; gap: 32px; padding: 12px 0 44px; }
       .headline { font-size: 38px; letter-spacing: -1.2px; }
       .cta { align-items: stretch; } .sec { padding: 48px 0; } .sec h2 { font-size: 28px; margin-bottom: 28px; }
-      .shots { grid-template-columns: 1fr; gap: 32px; } .headline { font-size: 40px; }
+      .draftrow { grid-template-columns: 1fr; gap: 20px; } .headline { font-size: 40px; }
       .steps { grid-template-columns: 1fr; }
       .community { grid-template-columns: 1fr; text-align: center; justify-items: center; } .community h2 { text-align: center; }
     }
@@ -179,39 +172,15 @@
           <a class="btn ghost" href="https://discord.gg/bRPSQ8bjX6" target="_blank" rel="noopener" data-track="discord-mobile">Discord</a></div></div>
       <p class="trust"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.7 7.5 9 4.3-1.3 7.5-4.6 7.5-9V6z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/></svg><span>Not a cheat: Valve’s official game integration. Never touches the game’s memory.</span></p>
     </div>
-    <div class="ph ph-hero" role="img" aria-label="Video, 10–20 s, no sound: a pick in the draft, then the panels appearing over Dota in the match">
-        <span class="ph-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="ph-label">Video, 10–20 s, no sound: a pick in the draft, then the panels appearing over Dota in the match</span>
-      </div>
+    <img class="frame" src="/media/match-en.webp" width="1600" height="900" fetchpriority="high"
+      alt="Outdraft over Dota 2 in a match: item build, neutral items, skill order, match stats and Koma’s hints">
   </div>
 </div>
 
-<section class="sec" data-section="shots"><div class="wrap">
-  <h2>From the pick to the last item</h2>
-  <div class="shots">
-    <div class="shot" id="draft">
-      <div class="ph" role="img" aria-label="Frame: hero selection with Outdraft’s draft column — suggestions for your role and win chance">
-        <span class="ph-label">Frame: hero selection with Outdraft’s draft column — suggestions for your role and win chance</span>
-      </div>
-      <h3>Picks for your role</h3><p>The best heroes for your seat and how each changes your win chance, after every pick.</p>
-    </div>
-    <div class="shot" id="build">
-      <div class="ph" role="img" aria-label="Frame: in the match, the item build panel over Dota, with a counter item marked">
-        <span class="ph-label">Frame: in the match, the item build panel over Dota, with a counter item marked</span>
-      </div>
-      <h3>The build over the game</h3><p>Start, lane, mid and late items for this draft. What you’ve bought drops off; items against these enemies come up.</p>
-    </div>
-    <div class="shot" id="skills">
-      <div class="ph" role="img" aria-label="Frame: the skill strip at the bottom and the neutral items panel">
-        <span class="ph-label">Frame: the skill strip at the bottom and the neutral items panel</span>
-      </div>
-      <h3>Skills and neutral items</h3><p>The next skill and talent as you level, and the neutral item worth taking at each tier.</p>
-    </div>
-    <div class="shot" id="koma">
-      <div class="ph" role="img" aria-label="Frame: match stats panel and one of Koma’s hints">
-        <span class="ph-label">Frame: match stats panel and one of Koma’s hints</span>
-      </div>
-      <h3>Koma keeps you on track</h3><p>Your farm against the usual pace for your role, your win chance as the game goes, and a short hint when it matters.</p>
-    </div>
+<section class="sec" data-section="draft"><div class="wrap">
+  <div class="draftrow">
+    <img class="frame" src="/media/draft-en.webp" width="1600" height="900" loading="lazy" alt="Outdraft in the Dota 2 draft: the role panel and the best heroes for mid with their win chance">
+    <div><h2>Before the game starts</h2><p>In the draft: the best heroes for your role and how each one changes your win chance, after every pick.</p></div>
   </div>
 </div></section>
 
@@ -230,7 +199,6 @@
     <details data-question="dotaplus"><summary>How is it different from Dota Plus?</summary><p>Outdraft is free, shows how each hero changes your whole draft’s win chance, and builds items against these exact enemies, right over the game.</p></details>
     <details data-question="how"><summary>How do I start?</summary><p>Install it, launch Dota 2 and pick your role on the panel over the game. Step by step: <a href="/en/how-to-use/windows/">Windows</a> · <a href="/en/how-to-use/linux/">Linux</a>.</p></details>
     <details data-question="windows"><summary>Windows warns about the installer?</summary><p>Outdraft isn’t code-signed yet, and Windows warns about any new app until enough people have run it. Click <b>More info</b> → <b>Run anyway</b>. <a href="/en/how-to-use/windows/#install">More</a>.</p></details>
-    <details data-question="privacy"><summary>What does it collect?</summary><p>Your Steam ID, read from Dota, goes to our server so it knows which heroes you play. With <b>Help improve Outdraft</b> on, it also sends anonymous usage stats and which match you played; your account is kept only as a one-way hash. Turn it off in the settings. Screenshots never leave your PC. <a href="https://github.com/vshtykhnov/outdraft-releases#what-outdraft-sends">Details</a>.</p></details>
   </div>
 </div></section>
 

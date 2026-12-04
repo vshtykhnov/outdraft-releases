@@ -15,14 +15,6 @@ const DICTS = { en: EN, ru: RU, uk: UK };
 
 const WINDOWS_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.1 10.4 4v7.1H3zm0 13.8 7.4 1.1v-7H3zm8.3 1.2L21 21.5v-8.5h-9.7zm0-16.2V11H21V2.5z"/></svg>';
 const SHIELD = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.7 7.5 9 4.3-1.3 7.5-4.6 7.5-9V6z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/></svg>';
-const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>';
-
-// A frame still to be shot: same size as the picture that replaces it, with what to capture written on it.
-function placeholder(label, { hero = false } = {}) {
-  return `<div class="ph${hero ? ' ph-hero' : ''}" role="img" aria-label="${S.esc(label)}">
-        ${hero ? `<span class="ph-play">${PLAY}</span>` : ''}<span class="ph-label">${S.esc(label)}</span>
-      </div>`;
-}
 
 const HOME_CSS = `
     .hero { display: grid; grid-template-columns: .92fr 1.08fr; gap: 48px; align-items: center; padding: 48px 0 72px; }
@@ -43,20 +35,13 @@ const HOME_CSS = `
     .mobile .shared { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); font: 14px Inter, sans-serif; }
     body.is-mobile .cta { display: none; } body.is-mobile .mobile { display: block; }
     body.is-mac .mac { display: block; }
-    .ph { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; padding: 24px;
-          border: 1px dashed #3a4a48; text-align: center;
-          background: radial-gradient(90% 90% at 15% 10%, rgba(93,202,165,.16), transparent 60%),
-                      radial-gradient(80% 90% at 90% 100%, rgba(226,75,74,.13), transparent 60%),
-                      repeating-linear-gradient(135deg, #121817 0 18px, #141b1a 18px 36px); }
-    .ph-hero { aspect-ratio: 16 / 10; box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
-    .ph-label { max-width: 26em; font-size: 14px; color: var(--muted); }
-    .ph-play { position: absolute; top: 18px; left: 18px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-               background: rgba(180,229,154,.15); color: var(--accent); } .ph-play svg { width: 20px; height: 20px; }
+    .frame { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line);
+             box-shadow: 0 30px 80px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(180,229,154,.04); }
     .sec { padding: 72px 0; border-top: 1px solid #172020; }
     .sec h2 { font-size: 36px; line-height: 1.15; letter-spacing: -1px; margin: 0 0 40px; text-align: center; }
-    .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
-    .shot h3 { font-size: 21px; letter-spacing: -.3px; margin: 16px 0 6px; }
-    .shot p { margin: 0; color: var(--muted); font-size: 16px; }
+    .draftrow { display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center; }
+    .draftrow h2 { text-align: left; margin: 0 0 12px; }
+    .draftrow p { margin: 0; color: var(--muted); font-size: 18px; }
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
     .step { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
     .step b { display: flex; align-items: center; gap: 10px; font-size: 18px; margin-bottom: 6px; }
@@ -79,7 +64,7 @@ const HOME_CSS = `
       .hero { grid-template-columns: 1fr; gap: 32px; padding: 12px 0 44px; }
       .headline { font-size: 38px; letter-spacing: -1.2px; }
       .cta { align-items: stretch; } .sec { padding: 48px 0; } .sec h2 { font-size: 28px; margin-bottom: 28px; }
-      .shots { grid-template-columns: 1fr; gap: 32px; } .headline { font-size: 40px; }
+      .draftrow { grid-template-columns: 1fr; gap: 20px; } .headline { font-size: 40px; }
       .steps { grid-template-columns: 1fr; }
       .community { grid-template-columns: 1fr; text-align: center; justify-items: center; } .community h2 { text-align: center; }
     }`;
@@ -166,19 +151,15 @@ ${S.header(lang, '', null)}
           <a class="btn ghost" href="${S.COMMUNITY_URL}" target="_blank" rel="noopener" data-track="discord-mobile">Discord</a></div></div>
       <p class="trust">${SHIELD}<span>${dict.trust}</span></p>
     </div>
-    ${placeholder({ en: 'Video, 10–20 s, no sound: a pick in the draft, then the panels appearing over Dota in the match',
-                    ru: 'Видео 10–20 с без звука: пик на драфте, затем панели появляются поверх Доты в матче',
-                    uk: 'Відео 10–20 с без звуку: пік на драфті, потім панелі з’являються поверх Доти в матчі' }[lang], { hero: true })}
+    <img class="frame" src="/media/match-${lang}.webp" width="1600" height="900" fetchpriority="high"
+      alt="${S.esc(dict.matchAlt)}">
   </div>
 </div>
 
-<section class="sec" data-section="shots"><div class="wrap">
-  <h2>${dict.shotsTitle}</h2>
-  <div class="shots">
-${dict.shots.map(([id, title, text, frame]) => `    <div class="shot" id="${id}">
-      ${placeholder(frame)}
-      <h3>${title}</h3><p>${text}</p>
-    </div>`).join('\n')}
+<section class="sec" data-section="draft"><div class="wrap">
+  <div class="draftrow">
+    <img class="frame" src="/media/draft-${lang}.webp" width="1600" height="900" loading="lazy" alt="${S.esc(dict.draftAlt)}">
+    <div><h2>${dict.draftTitle}</h2><p>${dict.draftText}</p></div>
   </div>
 </div></section>
 
