@@ -25,21 +25,17 @@ function placeholder(label, { hero = false } = {}) {
 }
 
 const HOME_CSS = `
-    .hero { display: grid; grid-template-columns: .95fr 1.05fr; gap: 48px; align-items: center; padding: 40px 0 64px; }
-    .hero .tag { margin-bottom: 18px; }
-    .hero h1 { font-size: 15px; line-height: 1.4; margin: 0 0 12px; font-weight: 600; color: var(--muted); }
-    .headline { font-size: 54px; line-height: 1.04; margin: 0 0 20px; letter-spacing: -1.8px; font-weight: 800; }
+    .hero { display: grid; grid-template-columns: .92fr 1.08fr; gap: 48px; align-items: center; padding: 48px 0 72px; }
+    .hero h1 { font-size: 14px; line-height: 1.4; margin: 0 0 14px; font-weight: 700; color: var(--accent); letter-spacing: .02em; }
+    .headline { font-size: 52px; line-height: 1.04; margin: 0 0 18px; letter-spacing: -1.7px; font-weight: 800; }
     .headline span { color: var(--accent); }
-    .hero .lead { color: #c9d2cc; font-size: 18px; margin: 0 0 28px; max-width: 30em; }
+    .hero .lead { color: #c9d2cc; font-size: 19px; margin: 0 0 30px; max-width: 24em; }
     .cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
     .cta .btn { font-size: 17px; padding: 16px 28px; }
-    .alt { font-size: 14px; color: var(--muted); } .alt a { color: var(--text); }
-    .facts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
-    .facts li::before { content: "✓"; color: var(--accent); font-weight: 800; margin-right: 6px; }
-    .trust { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
-             background: var(--panel); font-size: 14px; color: var(--muted); max-width: 32em; }
-    .trust svg { flex: none; width: 20px; height: 20px; color: var(--r); margin-top: 1px; }
-    .trust a { display: block; margin-top: 4px; color: var(--text); font-size: 13px; }
+    .alt { font-size: 14px; color: var(--muted); }
+    .sub { margin: 0; font-size: 14px; color: var(--muted); } .sub a { color: var(--text); }
+    .trust { display: flex; gap: 8px; align-items: center; margin: 26px 0 0; font-size: 14px; color: var(--muted); }
+    .trust svg { flex: none; width: 18px; height: 18px; color: var(--r); }
     .mac { display: none; font-size: 14px; color: var(--warn); }
     .mobile { display: none; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
     .mobile b { display: block; font-size: 17px; margin-bottom: 4px; } .mobile p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
@@ -57,12 +53,9 @@ const HOME_CSS = `
                background: rgba(180,229,154,.15); color: var(--accent); } .ph-play svg { width: 20px; height: 20px; }
     .sec { padding: 72px 0; border-top: 1px solid #172020; }
     .sec h2 { font-size: 36px; line-height: 1.15; letter-spacing: -1px; margin: 0 0 40px; text-align: center; }
-    .shots { display: grid; gap: 56px; }
-    .shot { display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: center; }
-    .shot:nth-child(even) { grid-template-columns: .75fr 1.25fr; } .shot:nth-child(even) .ph { order: 2; }
-    .shot h3 { font-size: 24px; letter-spacing: -.4px; margin: 0 0 10px; }
-    .shot p { margin: 0; color: var(--muted); font-size: 17px; }
-    .shot .n { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .08em; color: var(--accent); margin-bottom: 8px; }
+    .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .shot h3 { font-size: 21px; letter-spacing: -.3px; margin: 16px 0 6px; }
+    .shot p { margin: 0; color: var(--muted); font-size: 16px; }
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
     .step { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
     .step b { display: flex; align-items: center; gap: 10px; font-size: 18px; margin-bottom: 6px; }
@@ -85,7 +78,7 @@ const HOME_CSS = `
       .hero { grid-template-columns: 1fr; gap: 32px; padding: 12px 0 44px; }
       .headline { font-size: 38px; letter-spacing: -1.2px; }
       .cta { align-items: stretch; } .sec { padding: 48px 0; } .sec h2 { font-size: 28px; margin-bottom: 28px; }
-      .shot, .shot:nth-child(even) { grid-template-columns: 1fr; gap: 16px; } .shot:nth-child(even) .ph { order: 0; }
+      .shots { grid-template-columns: 1fr; gap: 32px; } .headline { font-size: 40px; }
       .steps { grid-template-columns: 1fr; }
       .community { grid-template-columns: 1fr; text-align: center; justify-items: center; } .community h2 { text-align: center; }
     }`;
@@ -140,20 +133,18 @@ ${S.header(lang, '', null)}
 <div class="wrap">
   <div class="hero" data-section="hero">
     <div>
-      <span class="tag">${dict.facts[0]} · Windows &amp; Linux · v${S.VERSION}</span>
       <h1>${dict.h1}</h1>
       <p class="headline">${dict.headline}</p>
       <p class="lead">${dict.lead}</p>
       <div class="cta">
         ${downloadButton('hero')}
-        <a class="alt download-btn" data-platform="linux" data-place="hero-alt" data-other="${S.esc(windowsAlt)}" href="${S.LINUX_DOWNLOAD}">${dict.linux}</a>
+        <p class="sub">${dict.sub} <a class="download-btn" data-platform="linux" data-place="hero-alt" data-other="${S.esc(windowsAlt)}" href="${S.LINUX_DOWNLOAD}">${dict.linux}</a></p>
         <p class="mac">${dict.mac}</p>
-        <ul class="facts">${dict.facts.slice(1).map(f => `<li>${f}</li>`).join('')}</ul>
       </div>
       <div class="mobile"><b>${dict.mobileTitle}</b><p>${dict.mobileText}</p>
         <div class="row"><button class="btn" type="button" data-share>${dict.mobileShare}</button>
           <a class="btn ghost" href="${S.COMMUNITY_URL}" target="_blank" rel="noopener" data-track="discord-mobile">Discord</a></div></div>
-      <div class="trust">${SHIELD}<span>${dict.trust}<a href="${howToWin}#install">${dict.smartscreen} →</a></span></div>
+      <p class="trust">${SHIELD}<span>${dict.trust}</span></p>
     </div>
     ${placeholder({ en: 'Video, 10–20 s, no sound: a pick in the draft, then the panels appearing over Dota in the match',
                     ru: 'Видео 10–20 с без звука: пик на драфте, затем панели появляются поверх Доты в матче',
@@ -164,9 +155,9 @@ ${S.header(lang, '', null)}
 <section class="sec" data-section="shots"><div class="wrap">
   <h2>${dict.shotsTitle}</h2>
   <div class="shots">
-${dict.shots.map(([id, title, text, frame], i) => `    <div class="shot" id="${id}">
+${dict.shots.map(([id, title, text, frame]) => `    <div class="shot" id="${id}">
       ${placeholder(frame)}
-      <div><span class="n">0${i + 1}</span><h3>${title}</h3><p>${text}</p></div>
+      <h3>${title}</h3><p>${text}</p>
     </div>`).join('\n')}
   </div>
 </div></section>

@@ -31,7 +31,7 @@
   <meta name="twitter:description" content="Бесплатный помощник для Dota 2 на Windows и Linux: пики и шанс победы на драфте, затем сборка предметов, скиллы и нейтралки прямо поверх игры. Без Overwolf и без аккаунта.">
   <meta name="twitter:image" content="https://outdraft.org/media/og-image.png?v=3">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Outdraft","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11, Linux","softwareVersion":"0.10.0","dateModified":"2026-12-04","inLanguage":"ru","description":"Бесплатный помощник для Dota 2 на Windows и Linux: пики и шанс победы на драфте, затем сборка предметов, скиллы и нейтралки прямо поверх игры. Без Overwolf и без аккаунта.","downloadUrl":"https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-windows-x86_64.exe","url":"https://outdraft.org/ru/","image":"https://outdraft.org/media/og-image.png?v=3","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Outdraft","url":"https://outdraft.org"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Могут ли забанить?","acceptedAnswer":{"@type":"Answer","text":"Outdraft — не чит. Он использует только то, что Valve разрешает программам: официальную интеграцию Game State Integration (через неё работают подсветка клавиатур и программы для стримов) и то, что видно на экране. Он не читает и не меняет память и файлы игры и ничего не делает за тебя."}},{"@type":"Question","name":"Это бесплатно?","acceptedAnswer":{"@type":"Answer","text":"Да. Без аккаунта и подписки. Пиши, что улучшить, в программе или в Discord."}},{"@type":"Question","name":"Нужен ли Overwolf?","acceptedAnswer":{"@type":"Answer","text":"Нет. Outdraft — отдельная программа: без Overwolf, лаунчеров и аккаунтов."}},{"@type":"Question","name":"Чем отличается от Dota Plus?","acceptedAnswer":{"@type":"Answer","text":"Outdraft бесплатный, показывает, как каждый герой меняет шанс победы всего драфта, и собирает предметы против конкретных врагов — прямо поверх игры."}},{"@type":"Question","name":"Как начать?","acceptedAnswer":{"@type":"Answer","text":"Установи, запусти Доту и выбери роль на панели поверх игры. Пошагово: Windows · Linux."}},{"@type":"Question","name":"Что программа собирает?","acceptedAnswer":{"@type":"Answer","text":"Steam ID из Доты уходит на наш сервер, чтобы знать, на каких героях ты играешь. При включённом Помогать улучшать Outdraft ещё анонимная статистика использования и какой матч ты сыграл; аккаунт хранится только как необратимый хеш. Это выключается в настройках. Скриншоты не покидают твой компьютер. Подробнее."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Могут ли забанить?","acceptedAnswer":{"@type":"Answer","text":"Outdraft — не чит. Он использует только то, что Valve разрешает программам: официальную интеграцию Game State Integration (через неё работают подсветка клавиатур и программы для стримов) и то, что видно на экране. Он не читает и не меняет память и файлы игры и ничего не делает за тебя."}},{"@type":"Question","name":"Это бесплатно?","acceptedAnswer":{"@type":"Answer","text":"Да. Без аккаунта и подписки. Пиши, что улучшить, в программе или в Discord."}},{"@type":"Question","name":"Нужен ли Overwolf?","acceptedAnswer":{"@type":"Answer","text":"Нет. Outdraft — отдельная программа: без Overwolf, лаунчеров и аккаунтов."}},{"@type":"Question","name":"Чем отличается от Dota Plus?","acceptedAnswer":{"@type":"Answer","text":"Outdraft бесплатный, показывает, как каждый герой меняет шанс победы всего драфта, и собирает предметы против конкретных врагов — прямо поверх игры."}},{"@type":"Question","name":"Как начать?","acceptedAnswer":{"@type":"Answer","text":"Установи, запусти Доту и выбери роль на панели поверх игры. Пошагово: Windows · Linux."}},{"@type":"Question","name":"Windows ругается на установщик?","acceptedAnswer":{"@type":"Answer","text":"У Outdraft пока нет цифровой подписи, а Windows предупреждает о любой новой программе, пока её не запустит достаточно людей. Нажми Подробнее → Выполнить в любом случае. Подробнее."}},{"@type":"Question","name":"Что программа собирает?","acceptedAnswer":{"@type":"Answer","text":"Steam ID из Доты уходит на наш сервер, чтобы знать, на каких героях ты играешь. При включённом Помогать улучшать Outdraft ещё анонимная статистика использования и какой матч ты сыграл; аккаунт хранится только как необратимый хеш. Это выключается в настройках. Скриншоты не покидают твой компьютер. Подробнее."}}]}</script>
   <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face { font-family: 'Inter'; src: url('/fonts/inter-var.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
@@ -86,21 +86,17 @@
       .top .links { display: none; } footer { flex-direction: column; } .btn { width: 100%; }
       section.blk { padding: 34px 0; }
     }
-    .hero { display: grid; grid-template-columns: .95fr 1.05fr; gap: 48px; align-items: center; padding: 40px 0 64px; }
-    .hero .tag { margin-bottom: 18px; }
-    .hero h1 { font-size: 15px; line-height: 1.4; margin: 0 0 12px; font-weight: 600; color: var(--muted); }
-    .headline { font-size: 54px; line-height: 1.04; margin: 0 0 20px; letter-spacing: -1.8px; font-weight: 800; }
+    .hero { display: grid; grid-template-columns: .92fr 1.08fr; gap: 48px; align-items: center; padding: 48px 0 72px; }
+    .hero h1 { font-size: 14px; line-height: 1.4; margin: 0 0 14px; font-weight: 700; color: var(--accent); letter-spacing: .02em; }
+    .headline { font-size: 52px; line-height: 1.04; margin: 0 0 18px; letter-spacing: -1.7px; font-weight: 800; }
     .headline span { color: var(--accent); }
-    .hero .lead { color: #c9d2cc; font-size: 18px; margin: 0 0 28px; max-width: 30em; }
+    .hero .lead { color: #c9d2cc; font-size: 19px; margin: 0 0 30px; max-width: 24em; }
     .cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
     .cta .btn { font-size: 17px; padding: 16px 28px; }
-    .alt { font-size: 14px; color: var(--muted); } .alt a { color: var(--text); }
-    .facts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
-    .facts li::before { content: "✓"; color: var(--accent); font-weight: 800; margin-right: 6px; }
-    .trust { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
-             background: var(--panel); font-size: 14px; color: var(--muted); max-width: 32em; }
-    .trust svg { flex: none; width: 20px; height: 20px; color: var(--r); margin-top: 1px; }
-    .trust a { display: block; margin-top: 4px; color: var(--text); font-size: 13px; }
+    .alt { font-size: 14px; color: var(--muted); }
+    .sub { margin: 0; font-size: 14px; color: var(--muted); } .sub a { color: var(--text); }
+    .trust { display: flex; gap: 8px; align-items: center; margin: 26px 0 0; font-size: 14px; color: var(--muted); }
+    .trust svg { flex: none; width: 18px; height: 18px; color: var(--r); }
     .mac { display: none; font-size: 14px; color: var(--warn); }
     .mobile { display: none; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
     .mobile b { display: block; font-size: 17px; margin-bottom: 4px; } .mobile p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
@@ -118,12 +114,9 @@
                background: rgba(180,229,154,.15); color: var(--accent); } .ph-play svg { width: 20px; height: 20px; }
     .sec { padding: 72px 0; border-top: 1px solid #172020; }
     .sec h2 { font-size: 36px; line-height: 1.15; letter-spacing: -1px; margin: 0 0 40px; text-align: center; }
-    .shots { display: grid; gap: 56px; }
-    .shot { display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: center; }
-    .shot:nth-child(even) { grid-template-columns: .75fr 1.25fr; } .shot:nth-child(even) .ph { order: 2; }
-    .shot h3 { font-size: 24px; letter-spacing: -.4px; margin: 0 0 10px; }
-    .shot p { margin: 0; color: var(--muted); font-size: 17px; }
-    .shot .n { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .08em; color: var(--accent); margin-bottom: 8px; }
+    .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .shot h3 { font-size: 21px; letter-spacing: -.3px; margin: 16px 0 6px; }
+    .shot p { margin: 0; color: var(--muted); font-size: 16px; }
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
     .step { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
     .step b { display: flex; align-items: center; gap: 10px; font-size: 18px; margin-bottom: 6px; }
@@ -146,7 +139,7 @@
       .hero { grid-template-columns: 1fr; gap: 32px; padding: 12px 0 44px; }
       .headline { font-size: 38px; letter-spacing: -1.2px; }
       .cta { align-items: stretch; } .sec { padding: 48px 0; } .sec h2 { font-size: 28px; margin-bottom: 28px; }
-      .shot, .shot:nth-child(even) { grid-template-columns: 1fr; gap: 16px; } .shot:nth-child(even) .ph { order: 0; }
+      .shots { grid-template-columns: 1fr; gap: 32px; } .headline { font-size: 40px; }
       .steps { grid-template-columns: 1fr; }
       .community { grid-template-columns: 1fr; text-align: center; justify-items: center; } .community h2 { text-align: center; }
     }
@@ -172,20 +165,18 @@
 <div class="wrap">
   <div class="hero" data-section="hero">
     <div>
-      <span class="tag">Бесплатно, без аккаунта · Windows &amp; Linux · v0.10.0</span>
       <h1>Бесплатный оверлей для Dota 2: драфт и матч</h1>
-      <p class="headline">Выиграй драфт.<br><span>Потом сыграй его правильно.</span></p>
-      <p class="lead">Outdraft подсказывает героев под твою роль по ходу пиков, а в игре показывает сборку, скиллы и нейтралки прямо поверх Доты.</p>
+      <p class="headline">Выиграй драфт.<br><span>И саму игру.</span></p>
+      <p class="lead">Пики на драфте, сборка и скиллы — прямо поверх Доты.</p>
       <div class="cta">
         <a class="btn download-btn" data-platform="windows" data-place="hero" data-swap="Скачать для Linux" href="https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-windows-x86_64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.1 10.4 4v7.1H3zm0 13.8 7.4 1.1v-7H3zm8.3 1.2L21 21.5v-8.5h-9.7zm0-16.2V11H21V2.5z"/></svg><span data-label>Скачать для Windows</span></a>
-        <a class="alt download-btn" data-platform="linux" data-place="hero-alt" data-other="или для Windows" href="https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-linux-x86_64.AppImage">или для Linux (AppImage)</a>
+        <p class="sub">Бесплатно · без Overwolf · <a class="download-btn" data-platform="linux" data-place="hero-alt" data-other="или для Windows" href="https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-linux-x86_64.AppImage">или для Linux</a></p>
         <p class="mac">Outdraft работает на Windows и Linux. Версии для Mac пока нет.</p>
-        <ul class="facts"><li>Без Overwolf</li><li>Обновляется сам</li></ul>
       </div>
       <div class="mobile"><b>Outdraft — программа для ПК</b><p>Она работает рядом с Dota 2 на Windows или Linux. Отправь себе ссылку и открой её на компьютере.</p>
         <div class="row"><button class="btn" type="button" data-share>Отправить себе ссылку</button>
           <a class="btn ghost" href="https://discord.gg/bRPSQ8bjX6" target="_blank" rel="noopener" data-track="discord-mobile">Discord</a></div></div>
-      <div class="trust"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.7 7.5 9 4.3-1.3 7.5-4.6 7.5-9V6z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/></svg><span>Это не чит: работает через официальную интеграцию Valve (GSI) и то, что видно на экране. Не трогает память и файлы игры.<a href="/ru/how-to-use/windows/#install">Windows ругается на установщик? Почему так →</a></span></div>
+      <p class="trust"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.7 7.5 9 4.3-1.3 7.5-4.6 7.5-9V6z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/></svg><span>Не чит: официальная интеграция Valve, память игры не трогает.</span></p>
     </div>
     <div class="ph ph-hero" role="img" aria-label="Видео 10–20 с без звука: пик на драфте, затем панели появляются поверх Доты в матче">
         <span class="ph-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="ph-label">Видео 10–20 с без звука: пик на драфте, затем панели появляются поверх Доты в матче</span>
@@ -200,25 +191,25 @@
       <div class="ph" role="img" aria-label="Кадр: выбор героев, колонка драфта Outdraft — советы под роль и шанс победы">
         <span class="ph-label">Кадр: выбор героев, колонка драфта Outdraft — советы под роль и шанс победы</span>
       </div>
-      <div><span class="n">01</span><h3>Пики под твою роль</h3><p>Лучшие герои для твоей позиции и как каждый меняет шанс победы — после каждого пика.</p></div>
+      <h3>Пики под твою роль</h3><p>Лучшие герои для твоей позиции и как каждый меняет шанс победы — после каждого пика.</p>
     </div>
     <div class="shot" id="build">
       <div class="ph" role="img" aria-label="Кадр: матч, панель сборки поверх Доты, отмечен предмет против врага">
         <span class="ph-label">Кадр: матч, панель сборки поверх Доты, отмечен предмет против врага</span>
       </div>
-      <div><span class="n">02</span><h3>Сборка поверх игры</h3><p>Старт, линия, мид и поздняя игра под этот драфт. Купленное уходит, предметы против этих врагов поднимаются.</p></div>
+      <h3>Сборка поверх игры</h3><p>Старт, линия, мид и поздняя игра под этот драфт. Купленное уходит, предметы против этих врагов поднимаются.</p>
     </div>
     <div class="shot" id="skills">
       <div class="ph" role="img" aria-label="Кадр: полоса скиллов внизу и панель нейтралок">
         <span class="ph-label">Кадр: полоса скиллов внизу и панель нейтралок</span>
       </div>
-      <div><span class="n">03</span><h3>Скиллы и нейтралки</h3><p>Следующий скилл и талант по уровню и какую нейтралку брать на каждом тире.</p></div>
+      <h3>Скиллы и нейтралки</h3><p>Следующий скилл и талант по уровню и какую нейтралку брать на каждом тире.</p>
     </div>
     <div class="shot" id="koma">
       <div class="ph" role="img" aria-label="Кадр: панель статистики матча и подсказка Комы">
         <span class="ph-label">Кадр: панель статистики матча и подсказка Комы</span>
       </div>
-      <div><span class="n">04</span><h3>Кома держит в курсе</h3><p>Твой фарм против обычного темпа для роли, шанс победы по ходу игры и короткая подсказка, когда она важна.</p></div>
+      <h3>Кома держит в курсе</h3><p>Твой фарм против обычного темпа для роли, шанс победы по ходу игры и короткая подсказка, когда она важна.</p>
     </div>
   </div>
 </div></section>
@@ -237,6 +228,7 @@
     <details data-question="overwolf"><summary>Нужен ли Overwolf?</summary><p>Нет. Outdraft — отдельная программа: без Overwolf, лаунчеров и аккаунтов.</p></details>
     <details data-question="dotaplus"><summary>Чем отличается от Dota Plus?</summary><p>Outdraft бесплатный, показывает, как каждый герой меняет шанс победы всего драфта, и собирает предметы против конкретных врагов — прямо поверх игры.</p></details>
     <details data-question="how"><summary>Как начать?</summary><p>Установи, запусти Доту и выбери роль на панели поверх игры. Пошагово: <a href="/ru/how-to-use/windows/">Windows</a> · <a href="/ru/how-to-use/linux/">Linux</a>.</p></details>
+    <details data-question="windows"><summary>Windows ругается на установщик?</summary><p>У Outdraft пока нет цифровой подписи, а Windows предупреждает о любой новой программе, пока её не запустит достаточно людей. Нажми <b>Подробнее</b> → <b>Выполнить в любом случае</b>. <a href="/ru/how-to-use/windows/#install">Подробнее</a>.</p></details>
     <details data-question="privacy"><summary>Что программа собирает?</summary><p>Steam ID из Доты уходит на наш сервер, чтобы знать, на каких героях ты играешь. При включённом <b>Помогать улучшать Outdraft</b> ещё анонимная статистика использования и какой матч ты сыграл; аккаунт хранится только как необратимый хеш. Это выключается в настройках. Скриншоты не покидают твой компьютер. <a href="https://github.com/vshtykhnov/outdraft-releases#what-outdraft-sends">Подробнее</a>.</p></details>
   </div>
 </div></section>
@@ -248,9 +240,9 @@
 </div></section>
 
 <section class="sec final" data-section="final"><div class="wrap">
-  <h2>Выиграй драфт. <span>Потом сыграй его правильно.</span></h2>
+  <h2>Выиграй драфт. <span>И саму игру.</span></h2>
   <div class="cta" style="align-items:center"><a class="btn download-btn" data-platform="windows" data-place="bottom" data-swap="Скачать для Linux" href="https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-windows-x86_64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.1 10.4 4v7.1H3zm0 13.8 7.4 1.1v-7H3zm8.3 1.2L21 21.5v-8.5h-9.7zm0-16.2V11H21V2.5z"/></svg><span data-label>Скачать для Windows</span></a>
-    <a class="alt download-btn" data-platform="linux" data-place="bottom-alt" data-other="или для Windows" href="https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-linux-x86_64.AppImage">или для Linux (AppImage)</a></div>
+    <a class="alt download-btn" data-platform="linux" data-place="bottom-alt" data-other="или для Windows" href="https://github.com/vshtykhnov/outdraft-releases/releases/latest/download/Outdraft-linux-x86_64.AppImage">или для Linux</a></div>
   <div class="mobile" style="max-width:420px;margin:0 auto"><b>Outdraft — программа для ПК</b><p>Она работает рядом с Dota 2 на Windows или Linux. Отправь себе ссылку и открой её на компьютере.</p>
     <div class="row"><button class="btn" type="button" data-share>Отправить себе ссылку</button></div></div>
   <p class="ver">Версия 0.10.0 · обновлено 04.12.2026 · патч 7.42 · <a href="https://github.com/vshtykhnov/outdraft-releases/releases">Что нового</a></p>
